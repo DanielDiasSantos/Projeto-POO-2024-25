@@ -21,7 +21,7 @@ public abstract class Burger {
     private boolean isBurgerOk(){
         return layers.size() >= 3 && hasTwoDifferentIngredients()
                 && hasNoDuplicateLayer()
-                && hasBreadOnEages()
+                && hasBreadOnEdges()
                 && hasMirrorStructure()
                 && hasMiddleUnique();
     }
@@ -44,7 +44,7 @@ public abstract class Burger {
     }
 
     // as camadas de fora tem de ser pão
-    private boolean hasBreadOnEages() {
+    private boolean hasBreadOnEdges() {
         if (layers.isEmpty()) return false;
         return layers.get(0) == Ingredient.PÃO && layers.get(layers.size() - 1) == Ingredient.PÃO;
     }
