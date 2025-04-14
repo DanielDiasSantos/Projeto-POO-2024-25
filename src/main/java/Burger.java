@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public abstract class Burger {
+public class Burger {
     private List<Ingredient> layers = new ArrayList<>();
     private LocalDateTime creationTime;
     public Burger(List<Ingredient> initialIngredients){
@@ -35,7 +35,7 @@ public abstract class Burger {
 
     // n pode haver camadas seguidas iguais
     private boolean hasNoDuplicateLayer(){
-        for(int i = 0; i < layers.size(); i++){
+        for(int i = 0; i < layers.size()-1; i++){
             if(layers.get(i) == layers.get(i+1)) {
                 return false;
             }
@@ -133,6 +133,92 @@ public abstract class Burger {
         sb.append(" ] : ").append(getCalories()).append("kcal.");
         return sb.toString();
     }
+
+    //----------------- metodos abstratos de manipulação de hamburguers -----------------
+
+    //adiciona um ingrediente ao hambúrguer
+    public void add(Ingredient ingredient){
+        layers.add(1, ingredient);
+        layers.add(layers.size() - 1 - 1, ingredient);
+
+        if (!isBurgerOk()) {
+            layers.remove(layers.size() - 1);
+            layers.remove(1);
+            System.err.println("Erro: A operação deixou o hambúrguer inválido.");
+        }
+
+    }
+
+    //adiciona uma lista de ingredientes ao hambúrguer pela ordem
+    //em que aparecem nos parâmetros da invocação
+    public void addAll(Ingredient...ingredients){
+        for(int i = 0; i < ingredients.length; i++){
+            Ingredient ingredient = ingredients[i];
+            add(ingredient);
+        }
+    }
+
+    public void remove(Ingredient ingredient){
+        for (int i = 0; i < layers.size(); i++){
+            if(layers.get(i) == ingredient){
+                layers.remove(i);
+                i--;  //recua para nao saltar nenhum indice
+            }
+        }
+        if (!isBurgerOk()) {
+            System.err.println("A estrutura ficou inválida após remover " + ingredient);
+        }
+    }
+
+    //Remove a camada de topo e fim do hambúrguer
+    public void remove(){
+        if(layers.size() <= 3){
+            System.out.println("Não é possivel remover mais camadas");
+            return;
+        }
+        layers.remove(1);
+        layers.remove(layers.size()-1-1);
+        if (!isBurgerOk()) {
+            System.err.println("Remoção deixou o hambúrguer inválido!");
+        }
+
+    }
+
+    //Remove a camada número índex do hambúrguer
+    public void removeAt(int index){
+        if (index <= 0 || index >= layers.size() - 1) {
+            System.out.println("Não pode remover pão ou fora do limite.");
+            return;
+        }
+
+        Ingredient target = layers.get(index);
+        int mirrorIndex = layers.size() - 1 - index;
+
+        // Remove sempre espelho também
+        if (index == mirrorIndex) {
+            layers.remove(index); // Elemento do meio
+        } else if (index < mirrorIndex) {
+            layers.remove(mirrorIndex);
+            layers.remove(index);
+        } else {
+            layers.remove(index);
+            layers.remove(mirrorIndex);
+        }
+        if (!isBurgerOk()) {
+            System.err.println("A estrutura ficou inválida depois da remoção.");
+        }
+
+    }
+
+    //Substitui um ingrediente por outro em todo o hambúrguer
+    public void replace(Ingredient ingredient, Ingredient newIngredient);
+
+    //Substitui o ingrediente existente na posição índex pelo ingrediente
+    //indicado no parâmetro
+    public void replace(int index, Ingredient newIngredient);
+
+    //– Troca os ingredientes existentes nas posições indicadas
+    public void replace(int index1, int index2);
 
 
 }
