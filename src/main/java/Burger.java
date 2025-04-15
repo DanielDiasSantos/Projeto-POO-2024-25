@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class Burger {
+public abstract class Burger {
     private List<Ingredient> layers = new ArrayList<>();
     private LocalDateTime creationTime;
     public Burger(List<Ingredient> initialIngredients){
