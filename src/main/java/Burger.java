@@ -46,7 +46,7 @@ public class Burger {
     // as camadas de fora tem de ser pão
     private boolean hasBreadOnEdges() {
         if (layers.isEmpty()) return false;
-        return layers.get(0) == Ingredient.PÃO && layers.get(layers.size() - 1) == Ingredient.PÃO;
+        return layers.get(0) == Ingredient.PAO && layers.get(layers.size() - 1) == Ingredient.PAO;
     }
 
     private boolean hasMirrorStructure(){
@@ -77,7 +77,7 @@ public class Burger {
         return valid;
     }
 
-    // ----------------- metodos de validação extras ---------------------
+    // ----------------- metodos de validação extra ---------------------
     public String getName() {
         return this.getClass().getSimpleName();
     }
@@ -134,7 +134,7 @@ public class Burger {
         return sb.toString();
     }
 
-    //----------------- metodos abstratos de manipulação de hamburguers -----------------
+    //----------------- metodos de manipulação de hamburguers -----------------
 
     //adiciona um ingrediente ao hambúrguer
     public void add(Ingredient ingredient){
@@ -211,14 +211,62 @@ public class Burger {
     }
 
     //Substitui um ingrediente por outro em todo o hambúrguer
-    public void replace(Ingredient ingredient, Ingredient newIngredient);
+    public void replace(Ingredient ingredient, Ingredient newIngredient){
+
+        List<Ingredient> original = new ArrayList<>(layers); //copia de segurança
+
+        for(int i = 0 ; i < layers.size(); i++){
+            if(layers.get(i) == ingredient){
+                layers.set(i, newIngredient);
+            }
+        }
+
+        if (!isBurgerOk()) {
+            layers = original;
+            System.err.println("Substituição falhada: estrutura inválida após troca.");
+        }
+
+    }
 
     //Substitui o ingrediente existente na posição índex pelo ingrediente
     //indicado no parâmetro
-    public void replace(int index, Ingredient newIngredient);
+    public void replace(int index, Ingredient newIngredient) {
+        if (index < 0 || index >= layers.size()) {
+            throw new IndexOutOfBoundsException("Indice inválido!");
+        }
 
-    //– Troca os ingredientes existentes nas posições indicadas
-    public void replace(int index1, int index2);
+        Ingredient oldIngredient = layers.get(index);
+        layers.set(index, newIngredient);
+
+        if (!isBurgerOk()) {
+            layers.set(index, oldIngredient);
+            System.err.println("Substituição falhada: estrutura inválida após troca.");
+        }
+    }
+
+
+    // Troca os ingredientes existentes nas posições indicadas
+    public void replace(int index1, int index2) {
+        int i1 = index1 - 1;
+        int i2 = index2 - 1;
+
+        if (i1 < 0 || i2 < 0 || i1 >= layers.size() || i2 >= layers.size()) {
+            System.err.println("Índices inválidos para substituição.");
+            return;
+        }
+
+        //swap
+        Ingredient temp = layers.get(i1);
+        layers.set(i1, layers.get(i2));
+        layers.set(i2, temp);
+
+        if (!isBurgerOk()) {
+            layers.set(i2, layers.get(i1));
+            layers.set(i1, temp);
+            System.err.println("Substituição falhada: estrutura inválida.");
+        }
+    }
+
 
 
 }

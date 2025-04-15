@@ -1,5 +1,5 @@
 public enum Ingredient {
-    PÃO,CARNE, TOMATE, ALFACE, TOFU, COGUMELOS, QUEIJO, PEIXE, CEBOLA, OVO, LEGUMES, KETCHUP;
+    PAO,CARNE, TOMATE, ALFACE, TOFU, COGUMELOS, QUEIJO, PEIXE, CEBOLA, OVO, LEGUMES, KETCHUP;
 
     public boolean isVegetarian(){
         return switch(this) {
