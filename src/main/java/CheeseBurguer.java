@@ -12,58 +12,35 @@ public class CheeseBurguer extends Burger {
 
     }
 
-    private boolean hasCheese() {
-        if (!hasCheese()) {
-            throw new IllegalArgumentException("O CheeseBurger tem de ter pelo menos uma camada de queijo");
-        }
-    return getItems().contains(Ingredient.QUEIJO);
-    }
-
     @Override
     public void add(Ingredient ingredient) {
-       if(getLayers() >= 5){
-           throw new IllegalArgumentException("O CheeseBurger tem um maximo de 5 camadas");
-       }
-       super.add(ingredient);
-    }
-
-    @Override
-    public void remove() {
-        super.remove();
-        if (!hasCheese()) {
-            throw new IllegalStateException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+        if (getLayers() >= 5) {
+            System.err.println("CheeseBurger não pode ter mais de 5 camadas!");
+            return;
+        }
+        super.add(ingredient);
+        if (getItemCount(Ingredient.QUEIJO) == 0) {
+            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
         }
     }
 
     @Override
-    public void replace(int index, Ingredient newIngredient) {
-        super.replace(index, newIngredient);
-        if (!hasCheese()) {
-            throw new IllegalStateException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+    public void remove(Ingredient ingredient) {
+        super.remove(ingredient);
+        if (getItemCount(Ingredient.QUEIJO) == 0) {
+            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+            add(Ingredient.QUEIJO);
         }
     }
 
-    @Override
-    public void replace(Ingredient oldIngredient, Ingredient newIngredient) {
-        super.replace(oldIngredient, newIngredient);
-        if (!hasCheese()) {
-            throw new IllegalStateException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
-        }
-    }
 
     @Override
     public void addAll(Ingredient... ingredients) {
-        if (getLayers() + ingredients.length > 5) {
-            throw new IllegalStateException("CheeseBurger não pode ter mais de 5 camadas!");
+        if (getLayers() + ingredients.length * 2 > 5) {
+            System.err.println("CheeseBurger não pode exceder 5 camadas!");
+            return;
         }
-
-        for (Ingredient ingredient : ingredients) {
-            super.add(ingredient);
-        }
-
-        if (!getItems().contains(Ingredient.QUEIJO)) {
-            throw new IllegalStateException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
-        }
+        super.addAll(ingredients);
     }
 
 
