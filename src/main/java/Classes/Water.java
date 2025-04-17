@@ -1,4 +1,8 @@
-public class Water extends AbsBeverage{
+package Classes;
+
+import AbstractClasses.AbsBeverage;
+
+public class Water extends AbsBeverage {
     private static final int VOLUME = 100;
     public Water() {
         super(VOLUME);

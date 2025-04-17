@@ -1,4 +1,6 @@
-import java.time.LocalDate;
+package AbstractClasses;
+
+import Enums.Ingredient;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;

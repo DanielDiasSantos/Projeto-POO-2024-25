@@ -1,4 +1,9 @@
-public class Soda extends AbsBeverage{
+package Classes;
+
+import AbstractClasses.AbsBeverage;
+import Enums.Flavor;
+
+public class Soda extends AbsBeverage {
     private static final int VOLUME = 50;
     private final Flavor flavor;
     private final boolean isDiet;
@@ -6,7 +11,7 @@ public class Soda extends AbsBeverage{
     public Soda(Flavor flavor, boolean isDiet) {
         super(VOLUME);
         if (flavor == null){
-            throw new IllegalArgumentException("Flavor nao pode ser nulo");
+            throw new IllegalArgumentException("Enum.Flavor nao pode ser nulo");
         }
         this.flavor = flavor;
         this.isDiet = isDiet;
@@ -18,7 +23,7 @@ public class Soda extends AbsBeverage{
             case LIMAO:
                 return "Limão";
             default:
-                throw new IllegalArgumentException("Flavor desconhecido");
+                throw new IllegalArgumentException("Enum.Flavor desconhecido");
         }
     }
 

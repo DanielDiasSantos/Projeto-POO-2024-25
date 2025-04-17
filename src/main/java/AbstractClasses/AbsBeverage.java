@@ -1,4 +1,8 @@
-public abstract class AbsBeverage implements Beverage{
+package AbstractClasses;
+
+import Interfaces.Beverage;
+
+public abstract class AbsBeverage implements Beverage {
 protected int volume;
 
 public AbsBeverage(int volume){

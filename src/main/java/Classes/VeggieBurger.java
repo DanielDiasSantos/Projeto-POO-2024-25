@@ -1,3 +1,8 @@
+package Classes;
+
+import AbstractClasses.Burger;
+import Enums.Ingredient;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,7 +18,7 @@ public class VeggieBurger extends Burger {
             if (!isForbidden(ingredient)) {
                 layers.add(ingredient);
             } else {
-                System.out.println("Ingrediente proibido para VeggieBurger: " + ingredient);
+                System.out.println("Ingrediente proibido para Classes.VeggieBurger: " + ingredient);
             }
         }
 

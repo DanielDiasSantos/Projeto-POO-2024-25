@@ -1,7 +1,12 @@
+package Classes;
+
+import AbstractClasses.Burger;
+import Enums.Ingredient;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExtraBurger extends Burger{
+public class ExtraBurger extends Burger {
     public ExtraBurger(Ingredient... extras) {
         super(buildExtraBurger(extras));
     }
