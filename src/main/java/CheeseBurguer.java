@@ -5,9 +5,9 @@ public class CheeseBurguer extends Burger {
     public CheeseBurguer(List<Ingredient> initialIngredients) {
         super(Arrays.asList(
                 Ingredient.PAO,
-                Ingredient.QUEIJO,
                 Ingredient.CARNE,
                 Ingredient.QUEIJO,
+                Ingredient.CARNE,
                 Ingredient.PAO));
 
     }
