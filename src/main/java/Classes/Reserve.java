@@ -1,0 +1,37 @@
+package Classes;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public class Reserve {
+    private final String code;
+    private int numPersons;
+    private final LocalDateTime dateTime;
+    private final List<Position> reservedTables;
+
+    public Reserve(String code, LocalDateTime dateTime, List<Position> reservdTables) {
+        this.code = code;
+        this.dateTime = dateTime;
+        this.reservedTables = reservedTables;
+    }
+
+    public String getCode(){
+        return code;
+    }
+
+    public int getNumPersons(){
+        return numPersons;
+    }
+    public LocalDateTime getDateTime(){
+        return dateTime;
+    }
+
+    public List<Position> getReservedTables() {
+        return reservedTables;
+    }
+
+    @Override
+    public String toString() {
+        return code + " (" + numPersons + " pessoas) às " + dateTime + " em " + reservedTables;
+    }
+}
