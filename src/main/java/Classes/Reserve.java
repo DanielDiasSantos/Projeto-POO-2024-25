@@ -9,7 +9,7 @@ public class Reserve {
     private final LocalDateTime dateTime;
     private final List<Position> reservedTables;
 
-    public Reserve(String code, LocalDateTime dateTime, List<Position> reservdTables) {
+    public Reserve(String code, LocalDateTime dateTime, List<Position> reservedTables) {
         this.code = code;
         this.dateTime = dateTime;
         this.reservedTables = reservedTables;
