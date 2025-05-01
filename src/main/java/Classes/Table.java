@@ -5,13 +5,13 @@ import Enums.TableState;
 public class Table {
 
     private int row;
-    private int colum;
+    private int column;
     private TableState tableState;
     private String reservationCode;
 
     public Table(int row, int colum){
         this.row = row;
-        this.colum = colum;
+        this.column = column;
         this.tableState = tableState.FREE;
         this.reservationCode = null;
     }
@@ -22,7 +22,7 @@ public class Table {
 
 
     public int getColum() {
-        return colum;
+        return column;
     }
 
 
@@ -54,10 +54,14 @@ public class Table {
         }
     }
 
+
+
     public void release(){
         this.tableState = tableState.FREE;
         this.reservationCode = null;
     }
+
+
 
     @Override
     public String toString(){
