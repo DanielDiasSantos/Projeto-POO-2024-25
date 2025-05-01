@@ -30,11 +30,13 @@ public class Board {
         }
     }
 
+    //ta dentro do nosso tabuleiro
     private boolean isInside(int r, int c) {
         return r >= 0 && r < rows && c >= 0 && c < cols;
     }
 
 
+    //se o espaço tiver disponivel - retorna true
     private boolean isAreaFree(int row, int colStart, int length) {
         for (int c = colStart - 1; c <= colStart + length; c++) {
             for (int r = row - 1; r <= row + 1; r++) {
@@ -51,25 +53,53 @@ public class Board {
     }
 
 
-    //reservar area
+    //reservar uma mesa horizontal com um certo comprimento
+
+    private List<Position> reserveArea(int row, int colStart, int length, String code){
+        List<Position> reserved = new ArrayList<>();
+        for(int c = colStart; c < colStart + length; c++){
+            grid[row][c].reserve(code);
+            reserved.add(new Position(row, c));
+        }
+        return reserved;
+    }
 
     //bloquear area em redor
 
+    private void blockSurroundingArea(int row, int colStart, int length){
+        for(int c = colStart - 1; c <= colStart + length; c++){
+            for(int r = row - 1; r <= row + 1;r++){
+                if(isInside(r,c)){
+                    Table t = grid[r][c];
+                    if(t.isFree()){
+                        t.block();
+                    }
+                }
+            }
+        }
+    }
+
     //criar reserva completa
 
+    public Reserve makeReservation(int numPersons){
+        int length = (numPersons + 1) / 2; //duas pessoas por mesa
 
+        for(int row = 0; row < rows; row++){
+            for(int col = 0; col <= cols; col++){
+                if(isAreaFree(row, col, length)) {
+                    String code = generateCode();
+                    List<Position> reservedTables = reserveArea(row, col, length, code);
+                    blockSurroundingArea(row, col, length);
+                    return new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
+                }
+            }
+        }
+        throw new IllegalArgumentException("Sem espaço disponivel.");
+    }
 
-
-
-
-
-
-
-
-
-
-
-
+    private String generateCode() {
+        return "R" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
 
 
 
