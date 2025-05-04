@@ -33,6 +33,6 @@ public class Reserve {
 
     @Override
     public String toString() {
-        return code + " (" + numPersons + " pessoas) às " + dateTime + " em " + reservedTables;
+        return code + " (" + numPersons + " pessoas) dia " + dateTime.getDayOfMonth() + " de " + dateTime.getMonth() + " ás " +  dateTime.getHour() + ":" + dateTime.getMinute() + "H";
     }
 }

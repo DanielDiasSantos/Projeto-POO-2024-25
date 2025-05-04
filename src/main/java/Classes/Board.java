@@ -11,11 +11,12 @@ public class Board {
     private final int cols;
     private final Table[][] grid;
 
+    private final List<Reserve> reservations = new ArrayList<>(); //lista de reservas
+
 
     public Board(int rows, int cols) {
         if (rows < 10 || rows > 25 || cols < 5 || cols > 20)
             throw new IllegalArgumentException("tamanho invalido da sala");
-
         this.rows = rows;
         this.cols = cols;
         this.grid = new Table[rows][cols];
@@ -90,7 +91,9 @@ public class Board {
                     String code = generateCode();
                     List<Position> reservedTables = reserveArea(row, col, length, code);
                     blockSurroundingArea(row, col, length);
-                    return new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
+                    Reserve reserve = new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
+                    reservations.add(reserve);
+                    return reserve;
                 }
             }
         }
@@ -98,7 +101,30 @@ public class Board {
     }
 
     private String generateCode() {
-        return "R" + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+        int reservationNumber = 1;
+        return "Reserva - > " + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+    }
+
+
+    //print do board
+    public void printBoard() {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                switch (grid[r][c].getTableState()) {
+                    case FREE -> System.out.print("F ");
+                    case RESERVED -> System.out.print("R ");
+                    case BLOCKED -> System.out.print("B ");
+                }
+            }
+            System.out.println();
+        }
+    }
+
+
+    public void listReservations() {
+        for (Reserve r : reservations) {
+            System.out.println(r);
+        }
     }
 
 
