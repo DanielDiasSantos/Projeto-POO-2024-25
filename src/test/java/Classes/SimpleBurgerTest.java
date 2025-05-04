@@ -1,0 +1,45 @@
+package Classes;
+import Enums.Ingredient;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import java.util.List;
+import static org.junit.jupiter.api.Assertions.*;
+
+class SimpleBurgerTest{
+
+    private SimpleBurger burger;
+    private List<Ingredient> expected;
+
+    @BeforeEach
+    void setUp(){
+        burger = new SimpleBurger();
+        expected = List.of(
+                Ingredient.PAO,
+                Ingredient.CARNE,
+                Ingredient.PAO
+        );
+    }
+
+
+    @Test
+    void testConstructor(){
+        assertEquals(expected, burger.getItems());
+    }
+
+    @Test
+    void testAdd(){
+        assertThrows(UnsupportedOperationException.class, () -> {
+            burger.add(Ingredient.QUEIJO);
+        });
+        assertEquals(expected, burger.getItems());
+    }
+
+    @Test
+    void testRemove(){
+        assertThrows(UnsupportedOperationException.class, () -> {
+            burger.remove(Ingredient.QUEIJO);
+        });
+        assertEquals(expected, burger.getItems());
+
+    }
+}
