@@ -1,5 +1,7 @@
-import Classes.Board;
-import Classes.Reserve;
+
+import AbstractClasses.Burger;
+import Classes.*;
+import Enums.Ingredient;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,7 +16,8 @@ public class Main {
 
         System.out.println("\nEstado atual da sala:");
         board.printBoard();
-
         board.listReservations();
+
+
     }
 }
