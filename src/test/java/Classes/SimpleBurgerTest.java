@@ -8,12 +8,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class SimpleBurgerTest{
 
     private SimpleBurger burger;
-    private List<Ingredient> expected;
+    private List<Ingredient> ingredients;
 
     @BeforeEach
     void setUp(){
         burger = new SimpleBurger();
-        expected = List.of(
+        ingredients = List.of(
                 Ingredient.PAO,
                 Ingredient.CARNE,
                 Ingredient.PAO
@@ -23,7 +23,7 @@ class SimpleBurgerTest{
 
     @Test
     void testConstructor(){
-        assertEquals(expected, burger.getItems());
+        assertEquals(ingredients, burger.getItems());
     }
 
     @Test
@@ -31,7 +31,7 @@ class SimpleBurgerTest{
         assertThrows(UnsupportedOperationException.class, () -> {
             burger.add(Ingredient.QUEIJO);
         });
-        assertEquals(expected, burger.getItems());
+        assertEquals(ingredients, burger.getItems());
     }
 
     @Test
@@ -39,7 +39,7 @@ class SimpleBurgerTest{
         assertThrows(UnsupportedOperationException.class, () -> {
             burger.remove(Ingredient.QUEIJO);
         });
-        assertEquals(expected, burger.getItems());
+        assertEquals(ingredients, burger.getItems());
 
     }
 }
