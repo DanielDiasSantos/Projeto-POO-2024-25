@@ -20,7 +20,7 @@ public class SimpleBurger extends Burger {
     }
 
     @Override
-    public void remove() {
+    public void remove(Ingredient ingredient) {
         throw new UnsupportedOperationException("Classes.SimpleBurger não pode ser modificado!");
     }
 
