@@ -14,11 +14,8 @@ class CheeseBurgerTest {
 
     @BeforeEach
     void setUp(){
-<<<<<<< Updated upstream:src/test/java/Classes/CheeseBurguerTest.java
-        burger = new CheeseBurguer();
-=======
+
         burger = new CheeseBurger();
->>>>>>> Stashed changes:src/test/java/Classes/CheeseBurgerTest.java
         ingredients = Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,
