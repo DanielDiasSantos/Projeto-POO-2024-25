@@ -37,8 +37,13 @@ public class Board {
     }
 
 
+
     //se o espaço tiver disponivel - retorna true
     private boolean isAreaFree(int row, int colStart, int length) {
+
+        // Garante que não ultrapassa o fim da linha
+        if (colStart < 0 || colStart + length > cols) return false;
+
         for (int c = colStart - 1; c <= colStart + length; c++) {
             for (int r = row - 1; r <= row + 1; r++) {
                 if (isInside(r, c)) {
@@ -86,11 +91,11 @@ public class Board {
         int length = (numPersons + 1) / 2; //duas pessoas por mesa
 
         for(int row = 0; row < rows; row++){
-            for(int col = 0; col <= cols; col++){
-                if(isAreaFree(row, col, length)) {
+            for(int colStart = 0; colStart <= cols - length; colStart++){
+                if(isAreaFree(row, colStart, length)) {
                     String code = generateCode();
-                    List<Position> reservedTables = reserveArea(row, col, length, code);
-                    blockSurroundingArea(row, col, length);
+                    List<Position> reservedTables = reserveArea(row, colStart, length, code);
+                    blockSurroundingArea(row, colStart, length);
                     Reserve reserve = new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
                     reservations.add(reserve);
                     return reserve;
