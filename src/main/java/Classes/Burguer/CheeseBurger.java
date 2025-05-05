@@ -26,13 +26,13 @@ public class CheeseBurger extends Burger {
      */
     @Override
     public void add(Ingredient ingredient) {
-        if (getLayers() >= 5) {
-            System.err.println("CheeseBurger não pode ter mais de 5 camadas!");
-            return;
+        if (getLayers() + 2 > 5) {
+            throw new IllegalArgumentException("CheeseBurger não pode ter mais de 5 camadas!");
         }
         super.add(ingredient);
+        //apos adicionar garante que ainda ha queijo
         if (getItemCount(Ingredient.QUEIJO) == 0) {
-            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+            throw new IllegalArgumentException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
         }
     }
 
@@ -42,11 +42,10 @@ public class CheeseBurger extends Burger {
      */
     @Override
     public void remove(Ingredient ingredient) {
-        super.remove(ingredient);
-        if (getItemCount(Ingredient.QUEIJO) == 0) {
-            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
-            add(Ingredient.QUEIJO);
+        if (ingredient == Ingredient.QUEIJO && getItemCount(Ingredient.QUEIJO) == 1) {
+            throw new IllegalArgumentException("Não pode remover o único queijo do CheeseBurger!");
         }
+        super.remove(ingredient);
     }
 
     /**

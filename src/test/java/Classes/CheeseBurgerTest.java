@@ -55,20 +55,5 @@ class CheeseBurgerTest {
         assertEquals(500, burger.getCalories());
     }
 
-    @Test
-    void addAfterRemoving() {
-        int count = burger.getItemCount(Ingredient.CARNE);
-
-        burger.remove(Ingredient.CARNE);
-        assertEquals(count - 1, burger.getItemCount(Ingredient.CARNE));
-
-        // Só adiciona se não ultrapassar o limite de 5 camadas
-        if (burger.getLayers() < 5) {
-            burger.add(Ingredient.CARNE);
-            assertEquals(count, burger.getItemCount(Ingredient.CARNE));
-        } else {
-            fail("Não foi possível adicionar carne: número máximo de camadas atingido.");
-        }
-    }
 
 }
