@@ -84,7 +84,7 @@ public class CircularQueue  {
                 content = "vazio";
             } else {
 
-                content = b.getName()
+                content = b.toString()
                         + "(" + b.getVolume() + "ml)";
             }
             System.out.printf("Posição %02d: %-15s %s%n", i, content, marker);

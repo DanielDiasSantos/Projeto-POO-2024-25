@@ -116,8 +116,43 @@ public class Main {
                     AbsBeverage bev;
                     switch(tb2) {
                         case "A": bev = new Water(); break;
-                        case "B": bev = new Juice(Flavor.LARANJA); break;
-                        case "C": bev = new Soda(Flavor.LIMAO, true); break;
+                        case "B":
+                            System.out.print(" Sabor do sumo (1 – Laranja, 2 – Limão): ");
+                            int optJuice = scanner.nextInt();
+                            Flavor flavorJuice;
+                            if (optJuice == 1) {
+                                flavorJuice = Flavor.LARANJA;
+                            } else if (optJuice == 2) {
+                                flavorJuice = Flavor.LIMAO;
+                            } else {
+                                System.out.println("Opção inválida de sabor");
+                                continue;
+                            }
+                            bev = new Juice(flavorJuice); break;
+                        case "C":
+                            System.out.print(" Sabor do sumo (1 – Laranja, 2 – Limão): ");
+                            int optSoda = scanner.nextInt();
+                            Flavor flavorSoda;
+                            if (optSoda == 1) {
+                                flavorSoda = Flavor.LARANJA;
+                            } else if (optSoda == 2) {
+                                flavorSoda = Flavor.LIMAO;
+                            } else {
+                                System.out.println("Opção inválida de sabor");
+                                continue;
+                            }
+                            System.out.print(" Diet? (S – Sim / N – Não): ");
+                            String optDiet = scanner.next().toUpperCase();
+                            boolean isDiet;
+                            if (optDiet.equals("S")) {
+                                isDiet = true;
+                            } else if (optDiet.equals("N")) {
+                                isDiet = false;
+                            } else {
+                                System.out.println("Opção inválida para Diet.");
+                                continue;
+                            }
+                            bev = new Soda(flavorSoda, isDiet); break;
                         default: System.out.println("Invalido"); continue;
                     }
                     tapete.addBeverage(bev);
