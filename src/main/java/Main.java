@@ -1,7 +1,6 @@
 
-import AbstractClasses.Burger;
-import Classes.*;
-import Enums.Ingredient;
+import Classes.Space.Board;
+import Classes.Space.Reserve;
 
 public class Main {
     public static void main(String[] args) {

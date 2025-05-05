@@ -1,4 +1,5 @@
 package Classes;
+import Classes.Burguer.ExtraBurger;
 import Enums.Ingredient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

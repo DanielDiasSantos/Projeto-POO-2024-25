@@ -1,4 +1,4 @@
-package Classes;
+package Classes.Burguer;
 
 import AbstractClasses.Burger;
 import Enums.Ingredient;

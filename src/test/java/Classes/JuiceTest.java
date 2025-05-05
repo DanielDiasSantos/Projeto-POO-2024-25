@@ -1,5 +1,6 @@
 package Classes;
 
+import Classes.Beverage.Juice;
 import Enums.Flavor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

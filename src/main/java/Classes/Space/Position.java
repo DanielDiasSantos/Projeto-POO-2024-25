@@ -1,4 +1,4 @@
-package Classes;
+package Classes.Space;
 
 public class Position {
     public final int line;

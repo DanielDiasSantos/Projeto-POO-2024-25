@@ -1,4 +1,6 @@
-package Classes;
+package Classes.Space;
+
+import Classes.Space.Position;
 
 import java.time.LocalDateTime;
 import java.util.List;
