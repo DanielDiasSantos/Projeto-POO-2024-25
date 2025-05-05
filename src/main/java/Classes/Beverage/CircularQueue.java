@@ -1,4 +1,4 @@
-package Classes;
+package Classes.Beverage;
 import AbstractClasses.AbsBeverage;
 import java.util.ArrayList;
 

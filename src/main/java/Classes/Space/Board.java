@@ -1,4 +1,4 @@
-package Classes;
+package Classes.Space;
 
 import Enums.TableState;
 

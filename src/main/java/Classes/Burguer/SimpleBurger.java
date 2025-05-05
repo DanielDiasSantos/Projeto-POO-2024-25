@@ -1,4 +1,4 @@
-package Classes;
+package Classes.Burguer;
 import AbstractClasses.Burger;
 import Enums.Ingredient;
 
@@ -17,12 +17,12 @@ public class SimpleBurger extends Burger {
 
     @Override
     public void add(Ingredient ingredient) {
-        throw new UnsupportedOperationException("Classes.SimpleBurger não pode ser modificado!");
+        throw new UnsupportedOperationException("Classes.Burguer.SimpleBurger não pode ser modificado!");
     }
 
     @Override
     public void remove(Ingredient ingredient) {
-        throw new UnsupportedOperationException("Classes.SimpleBurger não pode ser modificado!");
+        throw new UnsupportedOperationException("Classes.Burguer.SimpleBurger não pode ser modificado!");
     }
 
 }
