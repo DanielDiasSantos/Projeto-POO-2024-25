@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class BigBurgerTest {
 
     private BigBurger bigBurger;
-    private BigBurger custombigBurguer;
 
     @BeforeEach
     void setUp() {

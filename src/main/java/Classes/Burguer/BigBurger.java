@@ -10,19 +10,19 @@ import java.util.List;
  * representa um hamburguer "BigBurger"
  */
 public class BigBurger extends Burger {
-
-
+    /**
+     * construtor
+     * @param extras ingredientes extra
+     */
     public BigBurger(Ingredient... extras) {
         super(initialLayers());
-
-        // Adiciona os ingredientes extras
         for (Ingredient ingredient : extras) {
             super.add(ingredient);
         }
     }
 
     /**
-     * define a estrotura base de um BigBurger
+     * define a estrutura base de um BigBurger
      * @return uma lista com os ingredientes
      */
     private static List<Ingredient> initialLayers() {
