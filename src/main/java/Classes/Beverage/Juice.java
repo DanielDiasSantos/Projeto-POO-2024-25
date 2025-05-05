@@ -15,7 +15,7 @@ public class Juice extends AbsBeverage {
 
     /**
      * cria um novo sumo com sabor determinado automaticamente
-     * @param flavor
+     * @param flavor do sumo
      */
     public Juice(Flavor flavor) {
         super(VOLUME);

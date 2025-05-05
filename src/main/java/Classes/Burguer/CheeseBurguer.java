@@ -13,7 +13,7 @@ import java.util.List;
 public class CheeseBurguer extends Burger {
     /**
      * construtor que cria um cheeseBurguer
-     * @param initialIngredients
+     * @param initialIngredients de um cheeseBurguer
      */
     public CheeseBurguer(List<Ingredient> initialIngredients) {
         super(new ArrayList<>(Arrays.asList(

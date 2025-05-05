@@ -20,15 +20,12 @@ public abstract class AbsBeverage implements Beverage {
     }
     this.volume = volume;
 }
-
     /**
      * mostra o volume da bebida
-     * @return
+     * @return volume
      */
     @Override
     public int getVolume() {
         return volume;
     }
-
-
 }

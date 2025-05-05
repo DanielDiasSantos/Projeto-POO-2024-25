@@ -11,7 +11,7 @@ import java.util.Set;
  * Classe Abstrata que representa um Hanbúrguer
  */
 public abstract class Burger {
-    private List<Ingredient> layers = new ArrayList<>();
+    private List<Ingredient> layers;
     private LocalDateTime creationTime;
 
     /**
@@ -31,7 +31,7 @@ public abstract class Burger {
 
     /**
      * verifica se o hamburguer segue todas as regras de estrotura valida
-     * @return true se a estrotura for valida
+     * @return true se estrutura for valida
      */
     private boolean isBurgerOk(){
         return layers.size() >= 3 && hasTwoDifferentIngredients()
@@ -102,8 +102,8 @@ public abstract class Burger {
 
     /**
      * função auxiliar
-     * @param ingredients
-     * @return
+     * @param ingredients para validar metodos
+     * @return se é valido
      */
     private boolean isValidStructure(List<Ingredient> ingredients) {
         this.layers = ingredients;  // Temporário para validar com os métodos

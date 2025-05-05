@@ -1,6 +1,5 @@
 package Classes.Beverage;
 import AbstractClasses.AbsBeverage;
-import java.util.ArrayList;
 
 /**
  * representa uma fila circular de bebidas
