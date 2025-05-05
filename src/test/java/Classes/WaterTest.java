@@ -15,7 +15,7 @@ class WaterTest {
     }
     @Test
     void testGetName() {
-        assertEquals("Água", water.getName());
+        assertEquals("Agua", water.getName());
     }
 
     @Test
@@ -25,7 +25,7 @@ class WaterTest {
 
     @Test
     void testToString() {
-        String expected = "Água é vida.100cl de natureza pura.";
+        String expected = "Agua é vida.100cl de natureza pura.";
         assertEquals(expected, water.toString());
     }
 }
