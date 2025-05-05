@@ -86,7 +86,7 @@ public class Main {
 
                         List<Ingredient> disponiveis = new ArrayList<>(List.of(Ingredient.values()));
 
-                        Scanner ingScanner = new Scanner(System.in); // para evitar problemas com o scanner anterior
+                        Scanner ingScanner = new Scanner(System.in);
 
                         while (true) {
                             System.out.println("\nIngredientes disponíveis para adicionar:");
@@ -120,7 +120,46 @@ public class Main {
                             }
                         }
                     }
-                    break;
+                    if(b instanceof ExtraBurger){
+                        System.out.println("Hambúrguer inicial: " + b);
+
+                        List<Ingredient> disponiveis = new ArrayList<>(List.of(Ingredient.values()));
+
+                        Scanner ingScanner = new Scanner(System.in);
+
+                        while (true) {
+                            System.out.println("\nIngredientes disponíveis para adicionar:");
+                            for (int i = 0; i < disponiveis.size(); i++) {
+                                System.out.printf("%d - %s%n", i + 1, disponiveis.get(i));
+                            }
+                            System.out.print("Escolha o número do ingrediente (0 para sair): ");
+                            int escolha;
+                            try {
+                                escolha = ingScanner.nextInt();
+                            } catch (Exception e) {
+                                System.out.println("Entrada inválida. Tente novamente.");
+                                ingScanner.nextLine(); // limpar buffer
+                                continue;
+                            }
+
+                            if (escolha == 0) break;
+
+                            if (escolha < 1 || escolha > disponiveis.size()) {
+                                System.out.println("Número fora dos limites.");
+                                continue;
+                            }
+
+                            Ingredient selecionado = disponiveis.get(escolha - 1);
+                            try {
+                                b.add(selecionado);
+                                disponiveis.remove(selecionado);
+                                System.out.println("Ingrediente adicionado. Hambúrguer atual: " + b);
+                            } catch (IllegalArgumentException ex) {
+                                System.out.println("Erro: " + ex.getMessage());
+                            }
+                        }
+                    }
+                break;
                 case "4":
                     System.out.println("Hambúrgueres produzidos:");
                     burgers.forEach(System.out::println);

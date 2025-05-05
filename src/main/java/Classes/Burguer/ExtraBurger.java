@@ -27,16 +27,47 @@ public class ExtraBurger extends Burger {
     private static List<Ingredient> buildExtraBurger(Ingredient... extras) {
         List<Ingredient> layers = new ArrayList<>();
         layers.add(Ingredient.PAO);  // base
+        List<Ingredient> firstHalf = new ArrayList<>();
 
-        // Adiciona ingredientes duplicados
+        // parte inferior
         for (Ingredient ingredient : extras) {
-            layers.add(ingredient);
-            layers.add(ingredient);
+            firstHalf.add(ingredient);
+            firstHalf.add(ingredient);
+        }
+        //central fixo
+        Ingredient middle = null;
+        if (!firstHalf.isEmpty()) {
+            int middleIndex = firstHalf.size() / 2;
+            middle = firstHalf.get(middleIndex); // pega o do meio
+            // Remove uma das cópias desse ingrediente (para que só apareça uma no centro)
+            firstHalf.remove(middleIndex);
+        }
+        // Monta lado esquerdo
+        layers.addAll(firstHalf.subList(0, firstHalf.size() / 2));
+        // Adiciona o do meio só uma vez
+        if (middle != null) layers.add(middle);
+        // Monta lado direito (espelho)
+        List<Ingredient> secondHalf = new ArrayList<>(firstHalf.subList(0, firstHalf.size() / 2));
+        // Inverter para refletir espelho
+        for (int i = secondHalf.size() - 1; i >= 0; i--) {
+            layers.add(secondHalf.get(i));
+
         }
 
-        layers.add(Ingredient.PAO);  // topo
-        ajustMiddle(layers);
+        layers.add(Ingredient.PAO); // topo
+
         return layers;
+    }
+
+    @Override
+    public void add(Ingredient ingredient) {
+        super.add(ingredient);  // adiciona simetricamente uma vez
+        super.add(ingredient);  // repete para duplicar
+    }
+
+    public void addDuplicated(Ingredient ingredient) {
+        super.add(ingredient);
+        super.add(ingredient);
     }
 
     /**

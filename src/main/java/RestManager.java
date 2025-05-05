@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RestManager {
+    /**
     private final List<Burger> burgers;
     private final CircularQueue beverages;
     private final Board board;
@@ -59,10 +60,7 @@ public class RestManager {
     public void showBeverages() {
         beverages.showCircularQueue();
     }
-    /**
-     * reservations
-     * @return
-     */
+
     public Reserve makeReservation(int numPeople) {
         return board.makeReservation(numPeople);
     }
@@ -78,4 +76,5 @@ public class RestManager {
     public void listReservations() {
         board.listReservations();
     }
+ */
 }
