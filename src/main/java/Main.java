@@ -85,7 +85,6 @@ public class Main {
                         System.out.println("Hambúrguer inicial: " + b);
 
                         List<Ingredient> disponiveis = new ArrayList<>(List.of(Ingredient.values()));
-                        disponiveis.removeAll(b.getDistinctItems());
 
                         Scanner ingScanner = new Scanner(System.in); // para evitar problemas com o scanner anterior
 

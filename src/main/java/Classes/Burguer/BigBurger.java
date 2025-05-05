@@ -18,6 +18,7 @@ public class BigBurger extends Burger {
         super(initialLayers());
         for (Ingredient ingredient : extras) {
             super.add(ingredient);
+            super.add(ingredient);
         }
     }
 
