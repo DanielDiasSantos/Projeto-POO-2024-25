@@ -32,7 +32,7 @@ public class Main {
         System.out.print("Escolha uma opção: ");
 
         String option = scanner.next();
-
+/**
         switch (option) {
             case "1":
                 System.out.println("\nSelecionou: Fazer uma reserva");
@@ -63,5 +63,6 @@ public class Main {
 
         scanner.close();
     }
-
+ **/
+    }
 }
