@@ -14,6 +14,7 @@ class CheeseBurguerTest {
 
     @BeforeEach
     void setUp(){
+        burger = new CheeseBurguer(ingredients);
         ingredients = Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,
@@ -21,7 +22,6 @@ class CheeseBurguerTest {
                 Ingredient.CARNE,
                 Ingredient.PAO
         );
-        burger = new CheeseBurguer(ingredients);
     }
 
     @Test
