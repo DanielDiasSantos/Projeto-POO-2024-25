@@ -7,7 +7,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * representa um hamburguer dotipo "CheeseBurguer"
+ */
 public class CheeseBurguer extends Burger {
+    /**
+     * construtor que cria um cheeseBurguer
+     * @param initialIngredients
+     */
     public CheeseBurguer(List<Ingredient> initialIngredients) {
         super(new ArrayList<>(Arrays.asList(
                 Ingredient.PAO,
@@ -17,6 +24,10 @@ public class CheeseBurguer extends Burger {
                 Ingredient.PAO)));
     }
 
+    /**
+     * adiciona um ingrediente
+     * @param ingredient ingrediente a adicionar
+     */
     @Override
     public void add(Ingredient ingredient) {
         if (getLayers() >= 5) {
@@ -29,6 +40,10 @@ public class CheeseBurguer extends Burger {
         }
     }
 
+    /**
+     * remove um ingrediente
+     * @param ingredient ingrediente a remover
+     */
     @Override
     public void remove(Ingredient ingredient) {
         super.remove(ingredient);
@@ -38,7 +53,10 @@ public class CheeseBurguer extends Burger {
         }
     }
 
-
+    /**
+     * adiciona multiplos ingredientes
+     * @param ingredients ingredientes a adicionar
+     */
     @Override
     public void addAll(Ingredient... ingredients) {
         if (getLayers() + ingredients.length * 2 > 5) {

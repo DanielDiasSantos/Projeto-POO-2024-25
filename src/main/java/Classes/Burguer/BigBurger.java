@@ -6,7 +6,11 @@ import Enums.Ingredient;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * representa um hamburguer "BigBurger"
+ */
 public class BigBurger extends Burger {
+
 
     public BigBurger(Ingredient... extras) {
         super(initialLayers());
@@ -17,6 +21,10 @@ public class BigBurger extends Burger {
         }
     }
 
+    /**
+     * define a estrotura base de um BigBurger
+     * @return uma lista com os ingredientes
+     */
     private static List<Ingredient> initialLayers() {
         List<Ingredient> layers = new ArrayList<>();
         layers.add(Ingredient.PAO);

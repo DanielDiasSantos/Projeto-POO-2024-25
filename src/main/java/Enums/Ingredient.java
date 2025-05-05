@@ -1,5 +1,8 @@
 package Enums;
 
+/**
+ * enum que representa os ingredientes
+ */
 public enum Ingredient {
     PAO,CARNE, TOMATE, ALFACE, TOFU, COGUMELOS, QUEIJO, PEIXE, CEBOLA, OVO, LEGUMES, KETCHUP;
 

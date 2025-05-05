@@ -2,6 +2,9 @@ package Classes.Space;
 
 import Enums.TableState;
 
+/**
+ * representação de uma mesa individual num salas de refeições
+ */
 public class Table {
 
     private int row;
@@ -35,10 +38,17 @@ public class Table {
         return reservationCode;
     }
 
+    /**
+     * verifica se a mesa esta livre
+     * @return true caso se verifique
+     */
     public boolean isFree(){
         return tableState == tableState.FREE;
     }
 
+    /**
+     * reserva a mesa com o codigo fornecido
+     */
     public void reserve(String code){
         if(tableState == tableState.FREE){
             this.tableState = tableState.RESERVED;
@@ -47,7 +57,9 @@ public class Table {
         else { throw new IllegalArgumentException("A mesa não está disponivel");}
     }
 
-    //block indica o espaço em redor da mesa que nãopode ser ocupado
+    /**
+     * bloqueia a mesa
+     */
     public void block() {
         if(tableState == TableState.FREE){
             this.tableState = tableState.BLOCKED;
@@ -55,14 +67,19 @@ public class Table {
     }
 
 
-
+    /**
+     * liberta a mesa
+     */
     public void release(){
         this.tableState = tableState.FREE;
         this.reservationCode = null;
     }
 
 
-
+    /**
+     * descriçãoo da mesa
+     * @return string
+     */
     @Override
     public String toString(){
         return switch(tableState){

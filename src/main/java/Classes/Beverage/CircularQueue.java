@@ -2,6 +2,9 @@ package Classes.Beverage;
 import AbstractClasses.AbsBeverage;
 import java.util.ArrayList;
 
+/**
+ * representa uma fila circular de bebidas
+ */
 public class CircularQueue  {
     private AbsBeverage[] circularQueue;
     private int capacity;
@@ -9,6 +12,10 @@ public class CircularQueue  {
     private int endPos = 0;
     private int numBeverage = 0;
 
+    /**
+     * ciria uma fila circular a capacidade especifica
+     * @param capacity numero maximo de bebidas que podem ser armazenadas
+     */
     public CircularQueue(int capacity){
         if (capacity <= 0){
             throw new IllegalArgumentException("Capacidade deve ser positiva.");
@@ -16,14 +23,26 @@ public class CircularQueue  {
         this.circularQueue = new AbsBeverage[capacity];
     }
 
+    /**
+     * verifica se esta cheia
+     * @return true caso se verifique
+     */
     public boolean isFull(){
         return numBeverage == circularQueue.length;
     }
 
+    /**
+     * verifica se esta vazia
+     * @return true caso se verifique
+     */
     public boolean isEmpty(){
         return numBeverage == 0;
     }
 
+    /**
+     * adiciona uma bebida ao final da fila
+     * @param beverage a bebida a ser adicionada
+     */
     public void addBeverage(AbsBeverage beverage){
        if (isFull()){
            throw new RuntimeException("Tapete cheio. Não é possível adicionar mais bebidas.");
@@ -33,6 +52,10 @@ public class CircularQueue  {
        numBeverage++;
     }
 
+    /**
+     * remove e retorna a proxima bebida da fila
+     * @return a bebida removida
+     */
     public AbsBeverage getBeverage(){
         if (isEmpty()){
             throw new RuntimeException("Tapete vazio. Nenhuma bebida disponível.");

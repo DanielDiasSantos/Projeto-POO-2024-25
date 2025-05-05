@@ -6,6 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * representa uma sala de refeições
+ */
 public class Board {
     private final int rows;
     private final int cols;
@@ -14,6 +17,11 @@ public class Board {
     private final List<Reserve> reservations = new ArrayList<>(); //lista de reservas
 
 
+    /**
+     * cria uma instancia do taboleiro com as dimensões especificadaas
+     * @param rows numero de linhas (10-25)
+     * @param cols mnumero de colunas (5-20
+     */
     public Board(int rows, int cols) {
         if (rows < 10 || rows > 25 || cols < 5 || cols > 20)
             throw new IllegalArgumentException("tamanho invalido da sala");
@@ -23,6 +31,9 @@ public class Board {
         initGrid();
     }
 
+    /**
+     * inicializa a grelha de mesas e marca todas como livres
+     */
     private void initGrid() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -31,14 +42,24 @@ public class Board {
         }
     }
 
-    //ta dentro do nosso tabuleiro
+    /**
+     * verifica se a posição está dentro dos limites do taboleuro
+     * @param r linha
+     * @param c coluna
+     * @return true se estiver dentro do limite
+     */
     private boolean isInside(int r, int c) {
         return r >= 0 && r < rows && c >= 0 && c < cols;
     }
 
 
-
-    //se o espaço tiver disponivel - retorna true
+    /**
+     * verifica se uma sequencia horizontal de mesas esta livre e com área circundante disponivel
+     * @param row linha
+     * @param colStart inicio da reserva
+     * @param length numero de mesas necessarias
+     * @return true se a area estiver livre
+     */
     private boolean isAreaFree(int row, int colStart, int length) {
 
         // Garante que não ultrapassa o fim da linha
@@ -59,8 +80,14 @@ public class Board {
     }
 
 
-    //reservar uma mesa horizontal com um certo comprimento
-
+    /**
+     * reserva as mesas indicadas horizontalmente e retorna as posições reservadas
+     * @param row linha da reserva
+     * @param colStart coluna inicial
+     * @param length numero de mesas
+     * @param code codigo da reserva
+     * @return lista de posições
+     */
     private List<Position> reserveArea(int row, int colStart, int length, String code){
         List<Position> reserved = new ArrayList<>();
         for(int c = colStart; c < colStart + length; c++){
@@ -70,8 +97,12 @@ public class Board {
         return reserved;
     }
 
-    //bloquear area em redor
-
+    /**
+     * bloqueia a area em redor de uma reserva
+     * @param row linha da reserva
+     * @param colStart coluna inicial
+     * @param length numero de mesas reservadas
+     */
     private void blockSurroundingArea(int row, int colStart, int length){
         for(int c = colStart - 1; c <= colStart + length; c++){
             for(int r = row - 1; r <= row + 1;r++){
@@ -85,8 +116,11 @@ public class Board {
         }
     }
 
-    //criar reserva completa
-
+    /**
+     * tenta criar uma reserva para um numero especifico de pessoas
+     * @param numPersons numero de pessoas paara sentar
+     * @return detalhes da reserva
+     */
     public Reserve makeReservation(int numPersons){
         int length = (numPersons + 1) / 2; //duas pessoas por mesa
 
@@ -105,13 +139,19 @@ public class Board {
         throw new IllegalArgumentException("Sem espaço disponivel. ");
     }
 
+    /**
+     * gera um codigo de reserva único
+     * @return codigo
+     */
     private String generateCode() {
         int reservationNumber = 1;
         return "Reserva - > " + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
     }
 
 
-    //print do board
+    /**
+     * imprime o estado atual do tabuleiro
+     */
     public void printBoard() {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -126,6 +166,9 @@ public class Board {
     }
 
 
+    /**
+     * lista todas as reservas feitas
+     */
     public void listReservations() {
         for (Reserve r : reservations) {
             System.out.println(r);

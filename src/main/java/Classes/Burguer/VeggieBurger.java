@@ -6,7 +6,14 @@ import Enums.Ingredient;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * representa um hamburguer vegetariono
+ */
 public class VeggieBurger extends Burger {
+    /**
+     * cria um hamburguer vegetariano
+     * @param extras imgredientes adicionais
+     */
     public VeggieBurger(Ingredient... extras) {
         super(buildVeggieBurger(extras));
     }
@@ -27,6 +34,11 @@ public class VeggieBurger extends Burger {
         return layers;
     }
 
+    /**
+     * verifica se um ingrediente é proibido em hamburguers vegetarianos
+     * @param ingredient ingrediente a ser verificado
+     * @return true se o ingrediente for proibido
+     */
     private static boolean isForbidden(Ingredient ingredient) {
         return ingredient == Ingredient.CARNE ||
                 ingredient == Ingredient.QUEIJO ||
