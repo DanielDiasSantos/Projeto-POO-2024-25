@@ -66,4 +66,29 @@ public class CircularQueue  {
         return beverage;
     }
 
+    public void showCircularQueue(){
+        System.out.println("Estado do Tapete Circular:");
+        for (int i = 0; i < circularQueue.length; i++) {
+
+            String marker = "";
+            if (i == initialPos && numBeverage > 0) {
+                marker += "INICIO";
+            }
+            if (i == endPos && numBeverage < circularQueue.length) {
+                marker += "FIM";
+            }
+
+            String content;
+            AbsBeverage b = circularQueue[i];
+            if (b == null) {
+                content = "vazio";
+            } else {
+
+                content = b.getName()
+                        + "(" + b.getVolume() + "ml)";
+            }
+            System.out.printf("Posição %02d: %-15s %s%n", i, content, marker);
+        }
+    }
+
 }

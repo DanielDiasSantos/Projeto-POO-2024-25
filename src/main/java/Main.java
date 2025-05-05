@@ -8,6 +8,7 @@ import Classes.Beverage.Water;
 import Classes.Burguer.*;
 import Classes.Space.Board;
 import Classes.Space.Reserve;
+import Enums.Flavor;
 import Enums.Ingredient;
 
 import java.util.ArrayList;
@@ -63,7 +64,7 @@ public class Main {
                     board.printBoard();
                     board.listReservations();
                     break;
-                /*case "3":
+                case "3":
                     System.out.println("Tipos: 1-Simple, 2-Cheese, 3-Big, 4-Extra, 5-Veggie");
                     System.out.print("Escolha: ");
                     int tb = scanner.nextInt();
@@ -115,9 +116,9 @@ public class Main {
                     AbsBeverage bev;
                     switch(tb2) {
                         case "A": bev = new Water(); break;
-                        case "B": bev = new Juice(33); break;
-                        case "C": bev = new Soda(50); break;
-                        default: System.out.println("Inválido"); continue;
+                        case "B": bev = new Juice(Flavor.LARANJA); break;
+                        case "C": bev = new Soda(Flavor.LIMAO, true); break;
+                        default: System.out.println("Invalido"); continue;
                     }
                     tapete.addBeverage(bev);
                     System.out.println("Bebida adicionada: " + bev);
@@ -132,14 +133,14 @@ public class Main {
                     } catch (RuntimeException ex) {
                         System.out.println(ex.getMessage());
                     }
-                    break;
+                   break;
                 case "0":
                     running = false;
                     break;
                 default:
                     System.out.println("Opção inválida");
 
-                */
+
             }
         }
 
