@@ -1,5 +1,5 @@
 package Classes;
-import Classes.Burguer.CheeseBurguer;
+import Classes.Burguer.CheeseBurger;
 import Enums.Ingredient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -7,14 +7,18 @@ import java.util.Arrays;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
-class CheeseBurguerTest {
+class CheeseBurgerTest {
 
-    private CheeseBurguer burger;
+    private CheeseBurger burger;
     private List<Ingredient> ingredients;
 
     @BeforeEach
     void setUp(){
+<<<<<<< Updated upstream:src/test/java/Classes/CheeseBurguerTest.java
         burger = new CheeseBurguer();
+=======
+        burger = new CheeseBurger();
+>>>>>>> Stashed changes:src/test/java/Classes/CheeseBurgerTest.java
         ingredients = Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,

@@ -106,9 +106,9 @@ public abstract class Burger {
      * @return se é valido
      */
     private boolean isValidStructure(List<Ingredient> ingredients) {
-        this.layers = ingredients;  // Temporário para validar com os métodos
+        this.layers = ingredients;
         boolean valid = isBurgerOk();
-        this.layers = new ArrayList<>();  // Limpa caso não passe
+        this.layers = new ArrayList<>();
         return valid;
     }
 
