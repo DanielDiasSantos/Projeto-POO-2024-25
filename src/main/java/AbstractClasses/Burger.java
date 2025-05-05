@@ -27,8 +27,6 @@ public abstract class Burger {
         }
     }
 
-    //---------------------- validação de hamburguers -------------------
-
     /**
      * verifica se o hamburguer segue todas as regras de estrotura valida
      * @return true se estrutura for valida
@@ -106,9 +104,9 @@ public abstract class Burger {
      * @return se é valido
      */
     private boolean isValidStructure(List<Ingredient> ingredients) {
-        this.layers = ingredients;  // Temporário para validar com os métodos
+        this.layers = ingredients;
         boolean valid = isBurgerOk();
-        this.layers = new ArrayList<>();  // Limpa caso não passe
+        this.layers = new ArrayList<>();
         return valid;
     }
 
@@ -176,8 +174,9 @@ public abstract class Burger {
      * @param ingredient ingrediente a adicionar
      */
     public void add(Ingredient ingredient){
+
         layers.add(1, ingredient);
-        layers.add(layers.size() - 1 - 1, ingredient);
+        layers.add(layers.size() - 2, ingredient);
 
         if (!isBurgerOk()) {
             layers.remove(layers.size() - 1);
@@ -325,7 +324,4 @@ public abstract class Burger {
             throw new IllegalArgumentException("Substituição falhada: estrutura inválida.");
         }
     }
-
-
-
 }

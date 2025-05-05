@@ -1,9 +1,18 @@
 
+import AbstractClasses.AbsBeverage;
 import AbstractClasses.Burger;
+import Classes.Beverage.CircularQueue;
+import Classes.Beverage.Juice;
+import Classes.Beverage.Soda;
+import Classes.Beverage.Water;
+import Classes.Burguer.*;
 import Classes.Space.Board;
 import Classes.Space.Reserve;
-import Classes.Burguer.CheeseBurguer;
+import Enums.Ingredient;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -11,73 +20,130 @@ import java.util.Scanner;
  */
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Projeto POO - 2024/25");
-
         Scanner scanner = new Scanner(System.in);
-        Board board = new Board(15, 10);
 
-        Reserve r1 = board.makeReservation(4);  // 2 mesas
-        Reserve r2 = board.makeReservation(7);  // 4 mesas
+        // Configurar dia: sala e tapete
+        System.out.print("Dimensão da sala - linhas (10..25): ");
+        int lin = scanner.nextInt();
+        System.out.print("Dimensão da sala - colunas (5..20): ");
+        int col = scanner.nextInt();
+        Board board = new Board(lin, col);
 
+        System.out.print("Capacidade do tapete de bebidas: ");
+        int cap = scanner.nextInt();
+        CircularQueue tapete = new CircularQueue(cap);
 
-        System.out.println("\nEstado atual da sala:");
-        board.printBoard();
+        // Listas de hambúrgueres geridos
+        List<Burger> burgers = new ArrayList<>();
 
-        System.out.println("\nLista de Reservas ");
-        board.listReservations();
-
-
-        System.out.println("Bem-vindo ao Digital Surprise Burger!");
-        System.out.println("Deseja fazer uma reserva ou apenas visitar o espaço?");
-        System.out.println("1 - Fazer uma reserva");
-        System.out.println("2 - Visitar o espaço");
-        System.out.print("Escolha uma opção: ");
-
-        String option = scanner.next();
-
-        switch (option) {
-            case "1":
-                System.out.println("\nSelecionou: Fazer uma reserva");
-                System.out.print("Indique o número de pessoas: ");
-
-                // Verifica se é um número válido
-                if (scanner.hasNextInt()) {
-                    int numPessoas = scanner.nextInt();
-                    String codigoReserva = String.valueOf(board.makeReservation(numPessoas));
-                    if (codigoReserva != null) {
-                        System.out.println("Reserva efetuada com sucesso! Código: " + codigoReserva);
-                        board.printBoard();
-                    } else {
-                        System.out.println("Não foi possível fazer a reserva. Verifique a disponibilidade.");
+        boolean running = true;
+        while (running) {
+            System.out.println("\n--- Menu Principal ---");
+            System.out.println("1 - Criar Reserva");
+            System.out.println("2 - Listar Reservas");
+            System.out.println("3 - Criar Hambúrguer");
+            System.out.println("4 - Listar Hambúrgueres");
+            System.out.println("5 - Criar Bebida");
+            System.out.println("6 - Listar Bebidas no Tapete");
+            System.out.println("7 - Servir Bebida");
+            System.out.println("0 - Sair");
+            System.out.print("Opção: ");
+            String opt = scanner.next();
+            switch (opt) {
+                case "1":
+                    System.out.print("Número de pessoas: ");
+                    int p = scanner.nextInt();
+                    Reserve res = board.makeReservation(p);
+                    if (res != null)
+                        System.out.println("Reserva criada: " + res.getCode());
+                    else
+                        System.out.println("Falha na reserva.");
+                    break;
+                case "2":
+                    board.printBoard();
+                    board.listReservations();
+                    break;
+                /*case "3":
+                    System.out.println("Tipos: 1-Simple, 2-Cheese, 3-Big, 4-Extra, 5-Veggie");
+                    System.out.print("Escolha: ");
+                    int tb = scanner.nextInt();
+                    Burger b;
+                    switch (tb) {
+                        case 1: b = new SimpleBurger(); break;
+                        case 2: b = new CheeseBurger(); break;
+                        case 3:
+                            System.out.print("Extras (escreva nomes separados por espaço): ");
+                            scanner.nextLine();
+                            String line3 = scanner.nextLine();
+                            b = new BigBurger(Arrays.stream(line3.split(" "))
+                                    .map(String::toUpperCase)
+                                    .map(Ingredient::valueOf)
+                                    .toArray(Ingredient[]::new));
+                            break;
+                        case 4:
+                            System.out.print("Extras (escreva nomes separados por espaço): ");
+                            scanner.nextLine();
+                            String line4 = scanner.nextLine();
+                            b = new ExtraBurger(Arrays.stream(line4.split(" "))
+                                    .map(String::toUpperCase)
+                                    .map(Ingredient::valueOf)
+                                    .toArray(Ingredient[]::new));
+                            break;
+                        case 5:
+                            System.out.print("Extras vegetarianos: ");
+                            scanner.nextLine();
+                            String line5 = scanner.nextLine();
+                            b = new VeggieBurger(Arrays.stream(line5.split(" "))
+                                    .map(String::toUpperCase)
+                                    .map(Ingredient::valueOf)
+                                    .toArray(Ingredient[]::new));
+                            break;
+                        default:
+                            System.out.println("Opção inválida"); continue;
                     }
-                } else {
-                    System.out.println("Valor inválido. Por favor insira um número inteiro.");
-                }
-                break;
+                    burgers.add(b);
+                    System.out.println("Hambúrguer criado: " + b);
+                    break;
+                case "4":
+                    System.out.println("Hambúrgueres produzidos:");
+                    burgers.forEach(System.out::println);
+                    break;
+                case "5":
+                    System.out.println("Bebidas: A-Water, B-Juice, C-Soda");
+                    System.out.print("Escolha: ");
+                    String tb2 = scanner.next().toUpperCase();
+                    AbsBeverage bev;
+                    switch(tb2) {
+                        case "A": bev = new Water(); break;
+                        case "B": bev = new Juice(33); break;
+                        case "C": bev = new Soda(50); break;
+                        default: System.out.println("Inválido"); continue;
+                    }
+                    tapete.addBeverage(bev);
+                    System.out.println("Bebida adicionada: " + bev);
+                    break;
+                case "6":
+                    tapete.showCircularQueue();
+                    break;
+                case "7":
+                    try {
+                        AbsBeverage served = tapete.getBeverage();
+                       System.out.println("Bebida servida: " + served);
+                    } catch (RuntimeException ex) {
+                        System.out.println(ex.getMessage());
+                    }
+                    break;
+                case "0":
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Opção inválida");
 
-            case "2":
-                System.out.println("\nVisualização geral do espaço:");
-                board.printBoard();
-                System.out.println("\n--------------- Menu ---------------");
-                System.out.println(">>> Hamburgueres disponíveis:");
-                System.out.println("1 - SimpleBurger");
-                System.out.println("2 - CheeseBurger");
-                System.out.println("3 - BigBurger");
-                System.out.println("4 - ExtraBurger");
-                System.out.println("5 - VeggieBurger");
-
-                System.out.println("\n>>> Bebidas disponíveis:");
-                System.out.println("A - Agua");
-                System.out.println("B - Sumo");
-                System.out.println("C - Refrigerante");
-
-                break;
-
-            default:
-                System.out.println("Opção inválida.");
+                */
+            }
         }
 
         scanner.close();
+        System.out.println("Fim da sessão");
     }
 }
-
