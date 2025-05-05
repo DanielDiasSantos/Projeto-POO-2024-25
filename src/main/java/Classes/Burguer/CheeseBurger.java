@@ -55,8 +55,7 @@ public class CheeseBurger extends Burger {
     @Override
     public void addAll(Ingredient... ingredients) {
         if (getLayers() + ingredients.length * 2 > 5) {
-            System.err.println("CheeseBurger não pode exceder 5 camadas!");
-            return;
+            throw new IllegalArgumentException("CheeseBurger não pode exceder 5 camadas!");
         }
         super.addAll(ingredients);
     }
