@@ -23,10 +23,10 @@ class BigBurgerTest {
 
     @Test
     void testExtraIngredients() {
-        bigBurger.addAll(Ingredient.QUEIJO, Ingredient.KETCHUP);
+        bigBurger.addAll(Ingredient.OVO, Ingredient.KETCHUP);
         List<Ingredient> ingredients = bigBurger.getItems();
 
-        assertTrue(ingredients.contains(Ingredient.QUEIJO));
+        assertTrue(ingredients.contains(Ingredient.OVO));
         assertTrue(ingredients.contains(Ingredient.KETCHUP));
 
         for (int i = 0; i < ingredients.size() - 1; i++) {
@@ -43,6 +43,7 @@ class BigBurgerTest {
     @Test
     void testMirrorStructure() {
         List<Ingredient> ingredients = bigBurger.getItems();
+        bigBurger.add(Ingredient.QUEIJO);
         int size = ingredients.size();
         for (int i = 0; i < size / 2; i++) {
             assertEquals(ingredients.get(i), ingredients.get(size - 1 - i));

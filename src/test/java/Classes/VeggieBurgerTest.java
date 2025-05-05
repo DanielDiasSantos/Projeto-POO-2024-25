@@ -10,7 +10,7 @@ class VeggieBurgerTest {
 
     @BeforeEach
     public void setUp() {
-        veggieBurger = new VeggieBurger(Ingredient.ALFACE, Ingredient.TOFU, Ingredient.TOMATE);
+        veggieBurger = new VeggieBurger(Ingredient.ALFACE);
     }
 
     @Test

@@ -13,13 +13,8 @@ class SimpleBurgerTest{
     @BeforeEach
     void setUp(){
         burger = new SimpleBurger();
-        ingredients = List.of(
-                Ingredient.PAO,
-                Ingredient.CARNE,
-                Ingredient.PAO
-        );
+        ingredients = burger.getItems();
     }
-
 
     @Test
     void testConstructor(){
