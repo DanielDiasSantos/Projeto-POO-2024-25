@@ -182,7 +182,7 @@ public abstract class Burger {
         if (!isBurgerOk()) {
             layers.remove(layers.size() - 1);
             layers.remove(1);
-            System.err.println("Erro: A operação deixou o hambúrguer inválido.");
+            throw new IllegalArgumentException("Erro: A operação deixou o hambúrguer inválido.");
         }
 
     }
@@ -210,7 +210,7 @@ public abstract class Burger {
             }
         }
         if (!isBurgerOk()) {
-            System.err.println("A estrutura ficou inválida após remover " + ingredient);
+            throw new IllegalArgumentException("A estrutura ficou inválida após remover " + ingredient);
         }
     }
 
@@ -225,7 +225,7 @@ public abstract class Burger {
         layers.remove(1);
         layers.remove(layers.size()-1-1);
         if (!isBurgerOk()) {
-            System.err.println("Remoção deixou o hambúrguer inválido!");
+            throw new IllegalArgumentException("A Remoção feita deixou o hambúrguer inválido!");
         }
 
     }
@@ -253,7 +253,7 @@ public abstract class Burger {
             layers.remove(mirrorIndex);
         }
         if (!isBurgerOk()) {
-            System.err.println("A estrutura ficou inválida depois da remoção.");
+            throw new IllegalArgumentException("A estrutura ficou inválida após a remoção.");
         }
 
     }
@@ -275,7 +275,7 @@ public abstract class Burger {
 
         if (!isBurgerOk()) {
             layers = original;
-            System.err.println("Substituição falhada: estrutura inválida após troca.");
+            throw new IllegalArgumentException("Substituição falhada: estrutura inválida após troca.");
         }
 
     }
@@ -295,7 +295,7 @@ public abstract class Burger {
 
         if (!isBurgerOk()) {
             layers.set(index, oldIngredient);
-            System.err.println("Substituição falhada: estrutura inválida após troca.");
+            throw new IllegalArgumentException("Substituição falhada: estrutura inválida após troca.");
         }
     }
 
@@ -322,7 +322,7 @@ public abstract class Burger {
         if (!isBurgerOk()) {
             layers.set(i2, layers.get(i1));
             layers.set(i1, temp);
-            System.err.println("Substituição falhada: estrutura inválida.");
+            throw new IllegalArgumentException("Substituição falhada: estrutura inválida.");
         }
     }
 

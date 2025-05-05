@@ -13,9 +13,8 @@ import java.util.List;
 public class CheeseBurguer extends Burger {
     /**
      * construtor que cria um cheeseBurguer
-     * @param initialIngredients de um cheeseBurguer
      */
-    public CheeseBurguer(List<Ingredient> initialIngredients) {
+    public CheeseBurguer() {
         super(new ArrayList<>(Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,
@@ -31,12 +30,11 @@ public class CheeseBurguer extends Burger {
     @Override
     public void add(Ingredient ingredient) {
         if (getLayers() >= 5) {
-            System.err.println("CheeseBurger não pode ter mais de 5 camadas!");
-            return;
+            throw new IllegalArgumentException("CheeseBurger não pode ter mais de 5 camadas!");
         }
         super.add(ingredient);
         if (getItemCount(Ingredient.QUEIJO) == 0) {
-            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+            throw new IllegalArgumentException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
         }
     }
 
@@ -48,8 +46,8 @@ public class CheeseBurguer extends Burger {
     public void remove(Ingredient ingredient) {
         super.remove(ingredient);
         if (getItemCount(Ingredient.QUEIJO) == 0) {
-            System.err.println("CheeseBurger tem de ter pelo menos uma camada de queijo!");
             add(Ingredient.QUEIJO);
+            throw new IllegalArgumentException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
         }
     }
 
@@ -60,8 +58,7 @@ public class CheeseBurguer extends Burger {
     @Override
     public void addAll(Ingredient... ingredients) {
         if (getLayers() + ingredients.length * 2 > 5) {
-            System.err.println("CheeseBurger não pode exceder 5 camadas!");
-            return;
+            throw new IllegalArgumentException("CheeseBurger não pode exceder 5 camadas!");
         }
         super.addAll(ingredients);
     }

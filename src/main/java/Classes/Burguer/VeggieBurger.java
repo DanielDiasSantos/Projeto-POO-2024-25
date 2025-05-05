@@ -25,7 +25,7 @@ public class VeggieBurger extends Burger {
             if (!isForbidden(ingredient)) {
                 layers.add(ingredient);
             } else {
-                System.out.println("Ingrediente proibido para Classes.Burguer.VeggieBurger: " + ingredient);
+                throw new UnsupportedOperationException("Ingrediente proibido para Classes.Burguer.VeggieBurger: " + ingredient);
             }
         }
 
