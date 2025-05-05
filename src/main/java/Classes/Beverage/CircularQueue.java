@@ -27,7 +27,7 @@ public class CircularQueue  {
      * @return true caso se verifique
      */
     public boolean isFull(){
-        return numBeverage == circularQueue.length;
+        return numBeverage == capacity;
     }
 
     /**
@@ -47,7 +47,7 @@ public class CircularQueue  {
            throw new RuntimeException("Tapete cheio. Não é possível adicionar mais bebidas.");
        }
        circularQueue[endPos] = beverage;
-       endPos = (endPos + 1) % circularQueue.length;
+       endPos = (endPos + 1) % capacity;
        numBeverage++;
     }
 
@@ -61,20 +61,20 @@ public class CircularQueue  {
         }
         AbsBeverage beverage = circularQueue[initialPos];
         circularQueue[initialPos] = null;
-        initialPos = (initialPos + 1) % circularQueue.length;
+        initialPos = (initialPos + 1) % capacity;
         numBeverage--;
         return beverage;
     }
 
     public void showCircularQueue(){
         System.out.println("Estado do Tapete Circular:");
-        for (int i = 0; i < circularQueue.length; i++) {
+        for (int i = 0; i < capacity; i++) {
 
             String marker = "";
             if (i == initialPos && numBeverage > 0) {
                 marker += "INICIO";
             }
-            if (i == endPos && numBeverage < circularQueue.length) {
+            if (i == endPos && numBeverage < capacity) {
                 marker += "FIM";
             }
 
