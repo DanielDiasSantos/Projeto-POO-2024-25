@@ -72,38 +72,55 @@ public class Main {
                     switch (tb) {
                         case 1: b = new SimpleBurger(); break;
                         case 2: b = new CheeseBurger(); break;
-                        case 3:
-                            System.out.print("Extras (escreva nomes separados por espaço): ");
-                            scanner.nextLine();
-                            String line3 = scanner.nextLine();
-                            b = new BigBurger(Arrays.stream(line3.split(" "))
-                                    .map(String::toUpperCase)
-                                    .map(Ingredient::valueOf)
-                                    .toArray(Ingredient[]::new));
-                            break;
-                        case 4:
-                            System.out.print("Extras (escreva nomes separados por espaço): ");
-                            scanner.nextLine();
-                            String line4 = scanner.nextLine();
-                            b = new ExtraBurger(Arrays.stream(line4.split(" "))
-                                    .map(String::toUpperCase)
-                                    .map(Ingredient::valueOf)
-                                    .toArray(Ingredient[]::new));
-                            break;
-                        case 5:
-                            System.out.print("Extras vegetarianos: ");
-                            scanner.nextLine();
-                            String line5 = scanner.nextLine();
-                            b = new VeggieBurger(Arrays.stream(line5.split(" "))
-                                    .map(String::toUpperCase)
-                                    .map(Ingredient::valueOf)
-                                    .toArray(Ingredient[]::new));
-                            break;
+                        case 3: b = new BigBurger(); break;
+                        case 4: b = new ExtraBurger(); break;
+                        case 5: b = new VeggieBurger(); break;
                         default:
                             System.out.println("Opção inválida"); continue;
                     }
                     burgers.add(b);
                     System.out.println("Hambúrguer criado: " + b);
+
+                    if (b instanceof BigBurger) {
+                        System.out.println("Hambúrguer inicial: " + b);
+
+                        List<Ingredient> disponiveis = new ArrayList<>(List.of(Ingredient.values()));
+                        disponiveis.removeAll(b.getDistinctItems());
+
+                        Scanner ingScanner = new Scanner(System.in); // para evitar problemas com o scanner anterior
+
+                        while (true) {
+                            System.out.println("\nIngredientes disponíveis para adicionar:");
+                            for (int i = 0; i < disponiveis.size(); i++) {
+                                System.out.printf("%d - %s%n", i + 1, disponiveis.get(i));
+                            }
+                            System.out.print("Escolha o número do ingrediente (0 para sair): ");
+                            int escolha;
+                            try {
+                                escolha = ingScanner.nextInt();
+                            } catch (Exception e) {
+                                System.out.println("Entrada inválida. Tente novamente.");
+                                ingScanner.nextLine(); // limpar buffer
+                                continue;
+                            }
+
+                            if (escolha == 0) break;
+
+                            if (escolha < 1 || escolha > disponiveis.size()) {
+                                System.out.println("Número fora dos limites.");
+                                continue;
+                            }
+
+                            Ingredient selecionado = disponiveis.get(escolha - 1);
+                            try {
+                                b.add(selecionado);
+                                disponiveis.remove(selecionado);
+                                System.out.println("Ingrediente adicionado. Hambúrguer atual: " + b);
+                            } catch (IllegalArgumentException ex) {
+                                System.out.println("Erro: " + ex.getMessage());
+                            }
+                        }
+                    }
                     break;
                 case "4":
                     System.out.println("Hambúrgueres produzidos:");
