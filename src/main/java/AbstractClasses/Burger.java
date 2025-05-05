@@ -310,7 +310,7 @@ public abstract class Burger {
         int i2 = index2 - 1;
 
         if (i1 < 0 || i2 < 0 || i1 >= layers.size() || i2 >= layers.size()) {
-            System.err.println("Indices inválidos para substituição.");
+            System.err.println("Índices inválidos para substituição.");
             return;
         }
 

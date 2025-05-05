@@ -67,7 +67,7 @@ public class Main {
                 System.out.println("5 - VeggieBurger");
 
                 System.out.println("\n>>> Bebidas disponíveis:");
-                System.out.println("A - agua");
+                System.out.println("A - Água");
                 System.out.println("B - Sumo");
                 System.out.println("C - Refrigerante");
 
