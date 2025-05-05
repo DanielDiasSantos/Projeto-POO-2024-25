@@ -174,13 +174,13 @@ public abstract class Burger {
      * @param ingredient ingrediente a adicionar
      */
     public void add(Ingredient ingredient){
-
-        layers.add(1, ingredient);
-        layers.add(layers.size() - 2, ingredient);
+        int insertIndex = layers.size() / 2; //índice central
+        layers.add(insertIndex, ingredient); //adiciona no meio
+        layers.add(layers.size() - insertIndex, ingredient); //espelho
 
         if (!isBurgerOk()) {
-            layers.remove(layers.size() - 1);
-            layers.remove(1);
+            layers.remove(layers.size() - insertIndex);
+            layers.remove(insertIndex);
             throw new IllegalArgumentException("Erro: A operação deixou o hambúrguer inválido.");
         }
 
