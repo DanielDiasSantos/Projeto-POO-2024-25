@@ -2,16 +2,17 @@ package Classes;
 import AbstractClasses.Burger;
 import Enums.Ingredient;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class SimpleBurger extends Burger {
 
     public SimpleBurger() {
-        super(Arrays.asList(
+        super(new ArrayList<>(Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,
                 Ingredient.PAO
-        ));
+        )));
     }
 
     @Override

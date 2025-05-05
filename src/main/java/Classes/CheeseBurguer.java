@@ -3,18 +3,18 @@ package Classes;
 import AbstractClasses.Burger;
 import Enums.Ingredient;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class CheeseBurguer extends Burger {
     public CheeseBurguer(List<Ingredient> initialIngredients) {
-        super(Arrays.asList(
+        super(new ArrayList<>(Arrays.asList(
                 Ingredient.PAO,
                 Ingredient.CARNE,
                 Ingredient.QUEIJO,
                 Ingredient.CARNE,
-                Ingredient.PAO));
-
+                Ingredient.PAO)));
     }
 
     @Override
@@ -47,6 +47,4 @@ public class CheeseBurguer extends Burger {
         }
         super.addAll(ingredients);
     }
-
-
 }

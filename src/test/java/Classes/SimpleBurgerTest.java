@@ -42,4 +42,9 @@ class SimpleBurgerTest{
         assertEquals(ingredients, burger.getItems());
 
     }
+
+    @Test
+    void testCalories() {
+        assertEquals(300, burger.getCalories());
+    }
 }
