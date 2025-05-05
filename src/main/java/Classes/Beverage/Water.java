@@ -21,7 +21,7 @@ public class Water extends AbsBeverage {
      */
     @Override
     public String getName() {
-        return "Água";
+        return "Agua";
     }
 
     /**
@@ -30,7 +30,7 @@ public class Water extends AbsBeverage {
      */
     @Override
     public String toString(){
-        return "Água é vida." + getVolume() +"cl de natureza pura.";
+        return "Agua é vida." + getVolume() +"cl de natureza pura.";
     }
 }
 
