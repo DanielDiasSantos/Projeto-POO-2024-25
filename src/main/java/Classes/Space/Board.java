@@ -77,7 +77,7 @@ public class Board {
             for(int r = row - 1; r <= row + 1;r++){
                 if(isInside(r,c)){
                     Table t = grid[r][c];
-                    if(t.isFree()){
+                    if(t.getTableState() == TableState.FREE){
                         t.block();
                     }
                 }
@@ -131,12 +131,5 @@ public class Board {
             System.out.println(r);
         }
     }
-
-
-
-
-
-
-
 
 }
