@@ -7,7 +7,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BigBurgerTest {
+
     private BigBurger bigBurger;
+    private BigBurger custombigBurguer;
 
     @BeforeEach
     void setUp() {
@@ -15,21 +17,20 @@ class BigBurgerTest {
     }
 
     @Test
-    void testInitialStructure() {
-        List<Ingredient> ingredients = bigBurger.getItems();
-        assertEquals(Ingredient.PAO, ingredients.get(0));
-        assertEquals(Ingredient.PAO, ingredients.get(ingredients.size() - 1));
-        assertTrue(ingredients.contains(Ingredient.CARNE));
+    void testConstructor(){
+        List<Ingredient> layers = bigBurger.getItems();
+        assertEquals(3, layers.size());
+        assertEquals(Ingredient.PAO, layers.get(0));
+        assertEquals(Ingredient.CARNE, layers.get(1));
+        assertEquals(Ingredient.PAO, layers.get(2));
     }
 
     @Test
     void testExtraIngredients() {
         bigBurger.addAll(Ingredient.OVO, Ingredient.KETCHUP);
         List<Ingredient> ingredients = bigBurger.getItems();
-
         assertTrue(ingredients.contains(Ingredient.OVO));
         assertTrue(ingredients.contains(Ingredient.KETCHUP));
-
         for (int i = 0; i < ingredients.size() - 1; i++) {
             assertNotEquals(ingredients.get(i), ingredients.get(i + 1));
         }
