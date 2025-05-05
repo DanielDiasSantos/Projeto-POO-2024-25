@@ -102,7 +102,7 @@ public class Board {
                 }
             }
         }
-        throw new IllegalArgumentException("Sem espaço disponivel.");
+        throw new IllegalArgumentException("Sem espaço disponivel. ");
     }
 
     private String generateCode() {

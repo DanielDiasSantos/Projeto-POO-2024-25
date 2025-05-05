@@ -21,7 +21,7 @@ public class Main {
         System.out.println("\nEstado atual da sala:");
         board.printBoard();
 
-        System.out.println("\nLista de Reservas");
+        System.out.println("\nLista de Reservas ");
         board.listReservations();
 
 
