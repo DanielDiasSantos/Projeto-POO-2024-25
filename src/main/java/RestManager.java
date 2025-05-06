@@ -49,6 +49,7 @@ public class RestManager {
         beverages.showCircularQueue();
     }
 
+    //Reservation
     public Reserve makeReservation(int numPeople) {
         return board.makeReservation(numPeople);
     }
@@ -65,5 +66,4 @@ public class RestManager {
     public void listReservations() {
         board.listReservations();
     }
-
 }
