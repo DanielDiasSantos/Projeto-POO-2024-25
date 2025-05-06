@@ -175,5 +175,34 @@ public class Board {
     }
 
 
+    /**
+     * metodo para cancelar ma reserva
+     * @param code
+     * @return
+     */
+    public boolean cancelReservation(String code) {
+        Reserve alvo = null;
+        for (Reserve r : reservations) {
+            if (r.getCode().equals(code)) {
+                alvo = r;
+                break;
+            }
+        }
+        if (alvo == null) {
+            return false;
+        }
+        reservations.remove(alvo);
 
+        initGrid();
+
+        for (Reserve r : reservations) {
+            for (Position p : r.getReservedTables()) {
+                grid[p.getRow()][p.getCol()].reserve(r.getCode());
+            }
+            for (Position p : r.getReservedTables()) {
+                blockSurroundingArea(p.getRow(), p.getCol(), 1);
+            }
+        }
+        return true;
+    }
 }

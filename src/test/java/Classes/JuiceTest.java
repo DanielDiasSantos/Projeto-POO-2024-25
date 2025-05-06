@@ -14,51 +14,53 @@ class JuiceTest {
     }
 
     @Test
-    void testFlavorAlternationPattern() {
-        Juice j1 = new Juice(Flavor.LARANJA);
-        Juice j2 = new Juice(Flavor.LARANJA);
-        Juice j3 = new Juice(Flavor.LARANJA);
-        Juice j4 = new Juice(Flavor.LARANJA);
+    void testNameAndVolume() {
+        Juice j = new Juice();
+        assertEquals("Sumo", j.getName(), "getName deve devolver 'Sumo'");
+        assertEquals(33, j.getVolume(), "Volume deve ser 33cl");
+    }
 
+    @Test
+    void testFlavorSequence() {
+
+        Juice j1 = new Juice();
+        Juice j2 = new Juice();
         assertEquals("Laranja", j1.getFlavor());
         assertEquals("Laranja", j2.getFlavor());
+
+        Juice j3 = new Juice();
         assertEquals("Limão", j3.getFlavor());
+
+        Juice j4 = new Juice();
+        Juice j5 = new Juice();
         assertEquals("Laranja", j4.getFlavor());
+        assertEquals("Laranja", j5.getFlavor());
+
+        Juice j6 = new Juice();
+        assertEquals("Limão", j6.getFlavor());
+    }
+
+
+    @Test
+    void testToStringContainsFlavor() {
+        Juice j = new Juice();
+        String s = j.toString();
+        assertTrue(s.contains("Sumo de Laranja"),
+                "toString deve conter 'Sumo de Laranja'");
+        assertTrue(s.endsWith("natural."),
+                "toString deve terminar em 'natural.'");
     }
 
     @Test
-    void testGetName() {
-        Juice juice = new Juice(Flavor.LARANJA);
-        assertEquals("Sumo", juice.getName());
-    }
-
-    @Test
-    void testToStringOutput() {
-        Juice juice = new Juice(Flavor.LIMAO);
-        String flavor = juice.getFlavor();  // Pode ser "Laranja" ou "Limão" dependendo da ordem
-        assertEquals("Sumo de" + flavor + "natural.", juice.toString());
-    }
-
-    @Test
-    void testGetVolume() {
-        Juice juice = new Juice(Flavor.LARANJA);
-        assertEquals(33, juice.getVolume());
-    }
-
-    @Test
-    void testResetProductionCountRestartsCycle() {
-        Juice j1 = new Juice(Flavor.LARANJA);
-        Juice j2 = new Juice(Flavor.LARANJA);
-        Juice j3 = new Juice(Flavor.LARANJA); // deve ser Limão
-
-        assertEquals("Laranja", j1.getFlavor());
-        assertEquals("Laranja", j2.getFlavor());
-        assertEquals("Limão", j3.getFlavor());
-
+    void testResetProductionCount() {
+        new Juice();
+        new Juice();
+        new Juice();
+        // Reset e deve começar em Laranja de novo
         Juice.resetProductionCount();
-
-        Juice j4 = new Juice(Flavor.LARANJA); // volta a ser Laranja
-        assertEquals("Laranja", j4.getFlavor());
+        Juice j = new Juice();
+        assertEquals("Laranja", j.getFlavor(),
+                "Após reset, 1ª produção deve ser Laranja");
     }
 
 }

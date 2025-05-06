@@ -1,19 +1,18 @@
 import AbstractClasses.AbsBeverage;
 import AbstractClasses.Burger;
 import Classes.Beverage.CircularQueue;
-import Classes.Beverage.Juice;
 import Classes.Space.Board;
-import Enums.Flavor;
+import Classes.Space.Reserve;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RestManager {
-    /**
     private final List<Burger> burgers;
     private final CircularQueue beverages;
     private final Board board;
-    private int juiceCounter = 0;
+
+
 
     public RestManager(int boardRows, int boardCols, int capacity) {
         this.burgers = new ArrayList<>();
@@ -21,13 +20,14 @@ public class RestManager {
         this.board = new Board(boardRows, boardCols);
     }
 
+    // Burgers
     public void addBurger(Burger burger) {
         burgers.add(burger);
     }
 
     public Burger serveBurger() {
         if (burgers.isEmpty()){
-            throw new IllegalStateException("Nenhum hambúrguer pronto");
+            throw new IllegalStateException("Nenhum hamburguer pronto");
         }
         return burgers.remove(0);
     }
@@ -36,20 +36,8 @@ public class RestManager {
         return List.copyOf(burgers);
     }
 
-
-    private Flavor determineNextFlavor() {
-        juiceCounter++;
-        int mod = juiceCounter % 3;
-        return (mod == 0) ? Flavor.LIMAO : Flavor.LARANJA;
-    }
-
+    // Beverages
     public void addBeverage(AbsBeverage bev) {
-        if (bev instanceof Juice) {
-            // Recria com sabor determinado automaticamente
-            Juice j = (Juice) bev;
-            Flavor flavor = determineNextFlavor();
-            bev = new Juice(j.getVolume(), flavor);
-        }
         beverages.addBeverage(bev);
     }
 
@@ -65,8 +53,9 @@ public class RestManager {
         return board.makeReservation(numPeople);
     }
 
-    public void cancelReservation(String code) {
+    public boolean cancelReservation(String code) {
         board.cancelReservation(code);
+        return false;
     }
 
     public void printBoard() {
@@ -76,5 +65,5 @@ public class RestManager {
     public void listReservations() {
         board.listReservations();
     }
- */
+
 }

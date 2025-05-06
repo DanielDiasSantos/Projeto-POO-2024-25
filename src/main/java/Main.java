@@ -1,18 +1,14 @@
 
 import AbstractClasses.AbsBeverage;
 import AbstractClasses.Burger;
-import Classes.Beverage.CircularQueue;
 import Classes.Beverage.Juice;
 import Classes.Beverage.Soda;
 import Classes.Beverage.Water;
 import Classes.Burguer.*;
-import Classes.Space.Board;
 import Classes.Space.Reserve;
 import Enums.Flavor;
 import Enums.Ingredient;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -23,19 +19,14 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Configurar dia: sala e tapete
         System.out.print("Dimensão da sala - linhas (10..25): ");
         int lin = scanner.nextInt();
         System.out.print("Dimensão da sala - colunas (5..20): ");
         int col = scanner.nextInt();
-        Board board = new Board(lin, col);
-
         System.out.print("Capacidade do tapete de bebidas: ");
         int cap = scanner.nextInt();
-        CircularQueue tapete = new CircularQueue(cap);
 
-        // Listas de hambúrgueres geridos
-        List<Burger> burgers = new ArrayList<>();
+        RestManager manager = new RestManager(lin, col, cap);
 
         boolean running = true;
         while (running) {
@@ -47,6 +38,8 @@ public class Main {
             System.out.println("5 - Criar Bebida");
             System.out.println("6 - Listar Bebidas no Tapete");
             System.out.println("7 - Servir Bebida");
+            System.out.println("8 - Servir Hambúrguer");
+            System.out.println("9 - Cancelar Reserva");
             System.out.println("0 - Sair");
             System.out.print("Opção: ");
             String opt = scanner.next();
@@ -54,15 +47,15 @@ public class Main {
                 case "1":
                     System.out.print("Número de pessoas: ");
                     int p = scanner.nextInt();
-                    Reserve res = board.makeReservation(p);
+                    Reserve res = manager.makeReservation(p);
                     if (res != null)
                         System.out.println("Reserva criada: " + res.getCode());
                     else
                         System.out.println("Falha na reserva.");
                     break;
                 case "2":
-                    board.printBoard();
-                    board.listReservations();
+                    manager.printBoard();
+                    manager.listReservations();
                     break;
                 case "3":
                     System.out.println("Tipos: 1-Simple, 2-Cheese, 3-Big, 4-Extra, 5-Veggie");
@@ -78,7 +71,7 @@ public class Main {
                         default:
                             System.out.println("Opção inválida"); continue;
                     }
-                    burgers.add(b);
+                    manager.addBurger(b);
                     System.out.println("Hambúrguer criado: " + b);
 
                     if (b instanceof BigBurger) {
@@ -162,7 +155,7 @@ public class Main {
                 break;
                 case "4":
                     System.out.println("Hambúrgueres produzidos:");
-                    burgers.forEach(System.out::println);
+                    manager.listBurgers().forEach(System.out::println);
                     break;
                 case "5":
                     System.out.println("Bebidas: A-Water, B-Juice, C-Soda");
@@ -170,20 +163,11 @@ public class Main {
                     String tb2 = scanner.next().toUpperCase();
                     AbsBeverage bev;
                     switch(tb2) {
-                        case "A": bev = new Water(); break;
+                        case "A": bev = new Water();
+                            break;
                         case "B":
-                            System.out.print(" Sabor do sumo (1 – Laranja, 2 – Limão): ");
-                            int optJuice = scanner.nextInt();
-                            Flavor flavorJuice;
-                            if (optJuice == 1) {
-                                flavorJuice = Flavor.LARANJA;
-                            } else if (optJuice == 2) {
-                                flavorJuice = Flavor.LIMAO;
-                            } else {
-                                System.out.println("Opção inválida de sabor");
-                                continue;
-                            }
-                            bev = new Juice(flavorJuice); break;
+                            bev = new Juice();
+                            break;
                         case "C":
                             System.out.print(" Sabor do sumo (1 – Laranja, 2 – Limão): ");
                             int optSoda = scanner.nextInt();
@@ -210,20 +194,28 @@ public class Main {
                             bev = new Soda(flavorSoda, isDiet); break;
                         default: System.out.println("Invalido"); continue;
                     }
-                    tapete.addBeverage(bev);
+                    manager.addBeverage(bev);
                     System.out.println("Bebida adicionada: " + bev);
                     break;
                 case "6":
-                    tapete.showCircularQueue();
+                    manager.showBeverages();
                     break;
                 case "7":
-                    try {
-                        AbsBeverage served = tapete.getBeverage();
-                       System.out.println("Bebida servida: " + served);
-                    } catch (RuntimeException ex) {
-                        System.out.println(ex.getMessage());
-                    }
-                   break;
+                    AbsBeverage served = manager.serveBeverage();
+                    System.out.println((served != null) ? "Bebida servida: " + served : "Não há bebidas disponíveis.");
+                    break;
+
+                case "8":
+                    Burger servedBurger = manager.serveBurger();
+                    System.out.println((servedBurger != null) ? "Hambúrguer servido: " + servedBurger : "Não há hambúrgueres disponíveis.");
+                    break;
+
+                case "9":
+                    System.out.print("Código da reserva a cancelar: ");
+                    String code = scanner.next();
+                    boolean cancelled = manager.cancelReservation(code);
+                    System.out.println(cancelled ? "Reserva cancelada com sucesso." : "Código de reserva não encontrado.");
+                    break;
                 case "0":
                     running = false;
                     break;

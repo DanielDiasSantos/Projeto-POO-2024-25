@@ -4,8 +4,8 @@ package Classes.Space;
  * representa uma posição em uma grelha
  */
 public class Position {
-    public final int line;
-    public final int column;
+    private final int line;
+    private final int column;
 
     /**
      * Construtor que define a posição com linha e coluna especificadas
@@ -15,5 +15,12 @@ public class Position {
     public Position(int line, int column) {
         this.line = line;
         this.column = column;
+    }
+
+    public int getRow(){
+        return line;
+    }
+    public int getCol(){
+        return column;
     }
 }
