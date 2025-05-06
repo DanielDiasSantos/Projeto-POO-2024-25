@@ -6,19 +6,20 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
+//ta tudo a funcionar
 class VeggieBurgerTest {
     private VeggieBurger veggieBurger;
 
     @BeforeEach
     public void setUp() {
-        veggieBurger = new VeggieBurger(Ingredient.ALFACE);
+        veggieBurger = new VeggieBurger(Ingredient.TOMATE, Ingredient.CEBOLA);
     }
 
     @Test
     public void testIngredients() {
         List<Ingredient> ingredients = veggieBurger.getItems();
         for (Ingredient ing : ingredients) {
-            assertFalse(isForbidden(ing));
+            assertFalse(VeggieBurger.isForbidden(ing), "O ingrediente " + ing + " não devia estar no VeggieBurger.");
         }
     }
 
@@ -31,11 +32,10 @@ class VeggieBurgerTest {
     }
 
     @Test
-    public void testForbiddenIngredientNotIncluded() {
-        VeggieBurger veggieBurger2 = new VeggieBurger(Ingredient.PEIXE, Ingredient.ALFACE, Ingredient.TOMATE);
-        List<Ingredient> ingredients = veggieBurger2.getItems();
-        assertFalse(ingredients.contains(Ingredient.PEIXE));
-        assertTrue(ingredients.contains(Ingredient.ALFACE));
+    public void testForbiddenIngredientThrowsException() {
+        assertThrows(UnsupportedOperationException.class, () -> {
+            new VeggieBurger(Ingredient.PEIXE);
+        }, "Deveria lançar uma exceção ao tentar adicionar PEIXE.");
     }
 
     private boolean isForbidden(Ingredient ingredient) {

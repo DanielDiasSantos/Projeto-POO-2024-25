@@ -30,6 +30,7 @@ class CheeseBurgerTest {
         assertEquals(ingredients, burger.getItems());
     }
 
+    //estes é normal n funcionarem pq nao da para adicionar no cheesburger
     @Test
     void testAdd(){
         burger.add(Ingredient.QUEIJO);

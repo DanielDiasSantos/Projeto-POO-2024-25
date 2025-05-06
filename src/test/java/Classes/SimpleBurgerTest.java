@@ -7,6 +7,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SimpleBurgerTest{
+    //Todos os testes tao a funcionar
 
     private SimpleBurger burger;
     private List<Ingredient> ingredients;

@@ -7,6 +7,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ExtraBurgerTest {
+    //Todos os testes tão a funcionar
     private ExtraBurger burger;
 
     @BeforeEach
