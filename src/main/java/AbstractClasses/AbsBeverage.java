@@ -1,4 +1,5 @@
 package AbstractClasses;
+import Exceptions.InvalidDrinkException;
 import Interfaces.Beverage;
 
 /**
@@ -16,7 +17,7 @@ public abstract class AbsBeverage implements Beverage {
      */
     public AbsBeverage(int volume){
     if (volume <= 0){
-        throw new IllegalArgumentException("Volume deve ser um valor positivo");
+        throw new InvalidDrinkException("Volume deve ser um valor positivo");
     }
     this.volume = volume;
 }

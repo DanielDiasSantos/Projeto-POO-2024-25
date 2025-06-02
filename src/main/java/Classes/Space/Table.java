@@ -1,6 +1,7 @@
 package Classes.Space;
 
 import Enums.TableState;
+import Exceptions.ReservationException;
 
 /**
  * representação de uma mesa individual num salas de refeições
@@ -54,7 +55,7 @@ public class Table {
             this.tableState = tableState.RESERVED;
             this.reservationCode = code;
         }
-        else { throw new IllegalArgumentException("A mesa não está disponivel");}
+        else { throw new ReservationException("A mesa não está disponivel");}
     }
 
     /**

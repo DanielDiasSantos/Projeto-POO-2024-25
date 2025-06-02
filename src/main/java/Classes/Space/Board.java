@@ -1,6 +1,7 @@
 package Classes.Space;
 
 import Enums.TableState;
+import Exceptions.ReservationException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -136,7 +137,7 @@ public class Board {
                 }
             }
         }
-        throw new IllegalArgumentException("Sem espaço disponivel. ");
+        throw new ReservationException("Sem espaço disponivel.");
     }
 
     /**
