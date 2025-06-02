@@ -1,5 +1,6 @@
 package Classes.Beverage;
 import AbstractClasses.AbsBeverage;
+import Exceptions.InvalidDrinkException;
 
 /**
  * representa uma fila circular de bebidas
@@ -17,7 +18,7 @@ public class CircularQueue  {
      */
     public CircularQueue(int capacity){
         if (capacity <= 0){
-            throw new IllegalArgumentException("Capacidade deve ser positiva.");
+            throw new InvalidDrinkException("Capacidade deve ser positiva.");
         }
         this.circularQueue = new AbsBeverage[capacity];
     }
@@ -44,7 +45,7 @@ public class CircularQueue  {
      */
     public void addBeverage(AbsBeverage beverage){
        if (isFull()){
-           throw new RuntimeException("Tapete cheio. Não é possível adicionar mais bebidas.");
+           throw new InvalidDrinkException("Tapete cheio. Não é possível adicionar mais bebidas.");
        }
        circularQueue[endPos] = beverage;
        endPos = (endPos + 1) % circularQueue.length;
@@ -57,7 +58,7 @@ public class CircularQueue  {
      */
     public AbsBeverage getBeverage(){
         if (isEmpty()){
-            throw new RuntimeException("Tapete vazio. Nenhuma bebida disponível.");
+            throw new InvalidDrinkException("Tapete vazio. Nenhuma bebida disponível.");
         }
         AbsBeverage beverage = circularQueue[initialPos];
         circularQueue[initialPos] = null;
