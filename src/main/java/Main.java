@@ -5,6 +5,7 @@ import Classes.Beverage.Juice;
 import Classes.Beverage.Soda;
 import Classes.Beverage.Water;
 import Classes.Burguer.*;
+import Classes.Space.Board;
 import Classes.Space.Reserve;
 import Enums.Flavor;
 import Enums.Ingredient;

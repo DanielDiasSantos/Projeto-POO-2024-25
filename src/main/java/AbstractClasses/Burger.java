@@ -1,6 +1,8 @@
 package AbstractClasses;
 
 import Enums.Ingredient;
+import Exceptions.InvalidBurgerException;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -23,7 +25,7 @@ public abstract class Burger {
         if(isValidStructure(initialIngredients)){
             this.layers = initialIngredients;
         } else {
-            throw new IllegalArgumentException("Hamburguer Invalido");
+            throw new InvalidBurgerException("Hamburguer Invalido: estrutura não cumpre as regras.");
         }
     }
 
@@ -85,7 +87,7 @@ public abstract class Burger {
     }
 
     /**
-     * verifica a camada do meio nao se doplica
+     * verifica a camada do meio nao se duplica
      * @return true se for vaido
      */
     private boolean hasMiddleUnique(){
@@ -181,7 +183,7 @@ public abstract class Burger {
         if (!isBurgerOk()) {
             layers.remove(layers.size() - insertIndex);
             layers.remove(insertIndex);
-            throw new IllegalArgumentException("Erro: A operação deixou o hambúrguer inválido.");
+            throw new InvalidBurgerException("Erro: A operação deixou o hambúrguer inválido.");
         }
 
     }
@@ -198,7 +200,7 @@ public abstract class Burger {
     }
 
     /**
-     * Remove todas as ocorrencias de um oingrediente
+     * Remove todas as ocorrencias de um ingrediente
      * @param ingredient ingrediente a remover
      */
     public void remove(Ingredient ingredient){
@@ -209,7 +211,7 @@ public abstract class Burger {
             }
         }
         if (!isBurgerOk()) {
-            throw new IllegalArgumentException("A estrutura ficou inválida após remover " + ingredient);
+            throw new InvalidBurgerException("A estrutura ficou inválida após remover ", ingredient);
         }
     }
 
@@ -218,13 +220,12 @@ public abstract class Burger {
      */
     public void remove(){
         if(layers.size() <= 3){
-            System.out.println("Não é possivel remover mais camadas");
-            return;
+            throw new InvalidBurgerException("Não é possivel remover mais camadas");
         }
         layers.remove(1);
         layers.remove(layers.size()-1-1);
         if (!isBurgerOk()) {
-            throw new IllegalArgumentException("A Remoção feita deixou o hambúrguer inválido!");
+            throw new InvalidBurgerException("A Remoção feita deixou o hambúrguer inválido!");
         }
 
     }
@@ -235,8 +236,7 @@ public abstract class Burger {
      */
     public void removeAt(int index){
         if (index <= 0 || index >= layers.size() - 1) {
-            System.out.println("Não pode remover pão ou fora do limite.");
-            return;
+            throw new InvalidBurgerException("Não pode remover pão ou fora do limite.");
         }
 
         Ingredient target = layers.get(index);
@@ -252,7 +252,7 @@ public abstract class Burger {
             layers.remove(mirrorIndex);
         }
         if (!isBurgerOk()) {
-            throw new IllegalArgumentException("A estrutura ficou inválida após a remoção.");
+            throw new InvalidBurgerException("A estrutura ficou inválida após a remoção.");
         }
 
     }
@@ -274,7 +274,7 @@ public abstract class Burger {
 
         if (!isBurgerOk()) {
             layers = original;
-            throw new IllegalArgumentException("Substituição falhada: estrutura inválida após troca.");
+            throw new InvalidBurgerException("Substituição falhada: estrutura inválida após troca.");
         }
 
     }
@@ -294,7 +294,7 @@ public abstract class Burger {
 
         if (!isBurgerOk()) {
             layers.set(index, oldIngredient);
-            throw new IllegalArgumentException("Substituição falhada: estrutura inválida após troca.");
+            throw new InvalidBurgerException("Substituição falhada: estrutura inválida após troca.");
         }
     }
 
@@ -309,8 +309,7 @@ public abstract class Burger {
         int i2 = index2 - 1;
 
         if (i1 < 0 || i2 < 0 || i1 >= layers.size() || i2 >= layers.size()) {
-            System.err.println("Indices inválidos para substituição.");
-            return;
+            throw new InvalidBurgerException("Indices inválidos para substituição.");
         }
 
         //swap
@@ -321,7 +320,7 @@ public abstract class Burger {
         if (!isBurgerOk()) {
             layers.set(i2, layers.get(i1));
             layers.set(i1, temp);
-            throw new IllegalArgumentException("Substituição falhada: estrutura inválida.");
+            throw new InvalidBurgerException("Substituição falhada: estrutura inválida.");
         }
     }
 }
