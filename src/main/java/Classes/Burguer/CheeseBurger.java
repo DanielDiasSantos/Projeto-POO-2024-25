@@ -1,6 +1,9 @@
 package Classes.Burguer;
 import AbstractClasses.Burger;
 import Enums.Ingredient;
+import Exceptions.InvalidBurgerException;
+import Exceptions.InvalidIngredientException;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -27,12 +30,12 @@ public class CheeseBurger extends Burger {
     @Override
     public void add(Ingredient ingredient) {
         if (getLayers() + 2 > 5) {
-            throw new IllegalArgumentException("CheeseBurger não pode ter mais de 5 camadas!");
+            throw new InvalidBurgerException("CheeseBurger não pode ter mais de 5 camadas!");
         }
         super.add(ingredient);
         //apos adicionar garante que ainda ha queijo
         if (getItemCount(Ingredient.QUEIJO) == 0) {
-            throw new IllegalArgumentException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
+            throw new InvalidIngredientException("CheeseBurger tem de ter pelo menos uma camada de queijo!");
         }
     }
 
@@ -43,7 +46,7 @@ public class CheeseBurger extends Burger {
     @Override
     public void remove(Ingredient ingredient) {
         if (ingredient == Ingredient.QUEIJO && getItemCount(Ingredient.QUEIJO) == 1) {
-            throw new IllegalArgumentException("Não pode remover o único queijo do CheeseBurger!");
+            throw new InvalidIngredientException("Não pode remover o único queijo do CheeseBurger!");
         }
         super.remove(ingredient);
     }
@@ -55,7 +58,7 @@ public class CheeseBurger extends Burger {
     @Override
     public void addAll(Ingredient... ingredients) {
         if (getLayers() + ingredients.length * 2 > 5) {
-            throw new IllegalArgumentException("CheeseBurger não pode exceder 5 camadas!");
+            throw new InvalidBurgerException("CheeseBurger não pode exceder 5 camadas!");
         }
         super.addAll(ingredients);
     }

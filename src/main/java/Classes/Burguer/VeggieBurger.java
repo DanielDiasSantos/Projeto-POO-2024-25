@@ -2,6 +2,7 @@ package Classes.Burguer;
 
 import AbstractClasses.Burger;
 import Enums.Ingredient;
+import Exceptions.InvalidIngredientException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +24,7 @@ public class VeggieBurger extends Burger {
         Ingredient last = null;
         for (Ingredient ingredient : extras) {
             if (isForbidden(ingredient)) {
-                throw new UnsupportedOperationException("Ingrediente proibido: " + ingredient);
+                throw new InvalidIngredientException("Ingrediente proibido: ", ingredient);
             }
             if (ingredient != last) { // evita duplicados seguidos
                 validExtras.add(ingredient);
