@@ -145,7 +145,7 @@ public class Board {
      * @return codigo
      */
     private String generateCode() {
-        return "Reserva - > " + UUID.randomUUID().toString().substring(0, 4).toUpperCase();
+        return  UUID.randomUUID().toString().substring(0, 4).toUpperCase();
     }
 
 

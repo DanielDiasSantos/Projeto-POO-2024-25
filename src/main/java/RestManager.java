@@ -55,8 +55,7 @@ public class RestManager {
     }
 
     public boolean cancelReservation(String code) {
-        board.cancelReservation(code);
-        return false;
+       return board.cancelReservation(code);
     }
 
     public void printBoard() {
