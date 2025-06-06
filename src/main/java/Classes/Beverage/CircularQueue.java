@@ -6,8 +6,8 @@ import Exceptions.InvalidDrinkException;
  * representa uma fila circular de bebidas
  */
 public class CircularQueue  {
-    private AbsBeverage[] circularQueue;
-    private int capacity;
+    private final AbsBeverage[] circularQueue;
+    //private int capacity;
     private int initialPos = 0;
     private int endPos = 0;
     private int numBeverage = 0;
@@ -85,8 +85,7 @@ public class CircularQueue  {
                 content = "vazio";
             } else {
 
-                content = b.toString()
-                        + "(" + b.getVolume() + "ml)";
+                content = b + "(" + b.getVolume() + "ml)";
             }
             System.out.printf("Posição %02d: %-15s %s%n", i, content, marker);
         }

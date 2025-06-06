@@ -178,7 +178,7 @@ public class Board {
 
     /**
      * metodo para cancelar ma reserva
-     * @param code
+     * @param code, codigo da reserva
      * @return
      */
     public boolean cancelReservation(String code) {
