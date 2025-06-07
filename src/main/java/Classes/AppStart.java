@@ -17,6 +17,9 @@ import javafx.stage.Stage;
 
 public class AppStart extends Application {
 
+    private static final double WINDOW_WIDTH = 700.0;
+    private static final double WINDOW_HEIGHT = 500.0;
+
     public static void main(String[] args) {
         launch(args);
     }
@@ -31,7 +34,7 @@ public class AppStart extends Application {
         root.setTop(hbox);
         root.setCenter(vbox);
 
-        Scene scene = new Scene(root, 700, 500);
+        Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Exemplo");
         primaryStage.show();
@@ -72,8 +75,5 @@ public class AppStart extends Application {
         text.setFont(Font.font(fonte, tamanho));
         return text;
     }
-
-
-
 
 }
