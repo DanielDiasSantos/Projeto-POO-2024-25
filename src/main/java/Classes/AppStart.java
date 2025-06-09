@@ -2,9 +2,12 @@ package Classes;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -18,7 +21,7 @@ import javafx.stage.Stage;
 public class AppStart extends Application {
 
     private static final double WINDOW_WIDTH = 700.0;
-    private static final double WINDOW_HEIGHT = 500.0;
+    private static final double WINDOW_HEIGHT = 600.0;
 
     public static void main(String[] args) {
         launch(args);
@@ -28,52 +31,67 @@ public class AppStart extends Application {
     public void start(Stage primaryStage) {
 
         BorderPane root = new BorderPane();
-        HBox hbox = addButtons(root); // passa root para podermos aceder à VBox depois
-        VBox vbox = addTexts();
+        VBox centerLayout = new VBox(20);
+        centerLayout.setPadding(new Insets(30));
+        centerLayout.setAlignment(Pos.TOP_CENTER);
 
-        root.setTop(hbox);
-        root.setCenter(vbox);
+        //welcome
+        Text welcomeText = new Text("Welcome");
+        welcomeText.setFont(Font.font("SansSerif", 40));
+
+        //Logo
+        ImageView logoView = new ImageView();
+        try {
+            Image logo = new Image("imagens/digitalBurgerLogo.png");
+            logoView.setImage(logo);
+            logoView.setFitWidth(200);
+            logoView.setPreserveRatio(true);
+        } catch (Exception e) {
+            System.out.println("erro ao carregar logo");
+        }
+
+        //butões----------------------------------------------------
+
+        VBox buttonsBox = new VBox(10);
+        buttonsBox.setAlignment(Pos.CENTER);
+
+        Button btnCriarReserva = new Button("Criar Reserva");
+        //btnCriarReserva.setOnAction(e -> criarReserva());
+
+        Button btnListarReservas = new Button("Listar Reservas");
+
+        Button btnCriarHamburguer = new Button("Criar Hambúrguer");
+
+        Button btnListarHamburgueres = new Button("Listar Hambúrgueres");
+
+        Button btnCriarBebida = new Button(" Criar Bebida");
+
+        Button btnListarBebidas = new Button("Listar Bebidas no Tapete");
+
+        Button btnServirBebida = new Button("Servir Bebida");
+
+        Button btnServirHamburguer = new Button(" Servir Hambúrguer");
+
+        Button btnCancelarReserva = new Button("Cancelar Reserva");
+
+        Button btnSair = new Button("Sair");
+
+        // Adiciona todos os botões ao VBox
+        buttonsBox.getChildren().addAll(
+                btnCriarReserva, btnListarReservas, btnCriarHamburguer, btnListarHamburgueres,
+                btnCriarBebida, btnListarBebidas, btnServirBebida, btnServirHamburguer,
+                btnCancelarReserva, btnSair
+        );
+
+        //butões----------------------------------------------------
+
+        centerLayout.getChildren().addAll(welcomeText, logoView, buttonsBox);
+        root.setCenter(centerLayout);
 
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Exemplo");
+        primaryStage.setTitle("Painel Principal");
         primaryStage.show();
-    }
-
-    private HBox addButtons(BorderPane root) {
-        HBox hbox = new HBox();
-        hbox.setPadding(new Insets(15, 12, 15, 12));
-        hbox.setSpacing(10);
-        hbox.setStyle("-fx-background-color: #336699;");
-
-        // Botões com eventos
-        hbox.getChildren().add(createButton("Vermelho", Color.RED, root));
-        hbox.getChildren().add(createButton("Azul", Color.BLUE, root));
-
-        return hbox;
-    }
-
-    private Button createButton(String texto, Color cor, BorderPane root) {
-        Button btn = new Button(texto);
-        return btn;
-    }
-
-    private VBox addTexts() {
-        VBox vbox = new VBox();
-        vbox.setPadding(new Insets(10));
-        vbox.setSpacing(10);
-        vbox.getChildren().addAll(
-                createText("Fonte Serif", "Serif", 30),
-                createText("Fonte SanSerif", "SanSerif", 50),
-                createText("Fonte Monospaced", "Monospaced", 70)
-        );
-        return vbox;
-    }
-
-    private Text createText(String conteudo, String fonte, int tamanho) {
-        Text text = new Text(conteudo);
-        text.setFont(Font.font(fonte, tamanho));
-        return text;
     }
 
 }
