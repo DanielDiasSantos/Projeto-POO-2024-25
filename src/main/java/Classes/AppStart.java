@@ -44,7 +44,7 @@ public class AppStart extends Application {
         try {
             Image logo = new Image("imagens/digitalBurgerLogo.png");
             logoView.setImage(logo);
-            logoView.setFitWidth(200);
+            logoView.setFitWidth(400);
             logoView.setPreserveRatio(true);
         } catch (Exception e) {
             System.out.println("erro ao carregar logo");
