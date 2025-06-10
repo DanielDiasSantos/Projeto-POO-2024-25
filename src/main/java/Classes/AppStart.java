@@ -17,8 +17,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-
-
 public class AppStart extends Application {
 
     private static final double WINDOW_WIDTH = 700.0;
@@ -80,7 +78,9 @@ public class AppStart extends Application {
         Button btnCancelarReserva = new Button("Cancelar Reserva");
 
         Button btnSair = new Button("Sair");
+
         btnSair.setOnAction(e -> Platform.exit());
+
 
         // Adiciona todos os botões ao VBox
         buttonsBox.getChildren().addAll(
@@ -98,6 +98,8 @@ public class AppStart extends Application {
         primaryStage.setScene(scene);
         primaryStage.setTitle("Welocome Page");
         primaryStage.show();
+
+
     }
 
 }
