@@ -22,6 +22,10 @@ public class BigBurger extends Burger {
         }
     }
 
+    public BigBurger() {
+        super(initialLayers());
+    }
+
     /**
      * define a estrutura base de um BigBurger
      * @return uma lista com os ingredientes

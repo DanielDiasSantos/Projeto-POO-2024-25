@@ -1,6 +1,7 @@
 package Classes;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -61,6 +62,10 @@ public class AppStart extends Application {
         Button btnListarReservas = new Button("Listar Reservas");
 
         Button btnCriarHamburguer = new Button("Criar Hambúrguer");
+        btnCriarHamburguer.setOnAction(e -> {
+            BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
+            BurgerTypeFX.start(primaryStage);
+        });
 
         Button btnListarHamburgueres = new Button("Listar Hambúrgueres");
 
@@ -75,6 +80,7 @@ public class AppStart extends Application {
         Button btnCancelarReserva = new Button("Cancelar Reserva");
 
         Button btnSair = new Button("Sair");
+        btnSair.setOnAction(e -> Platform.exit());
 
         // Adiciona todos os botões ao VBox
         buttonsBox.getChildren().addAll(
@@ -90,7 +96,7 @@ public class AppStart extends Application {
 
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Painel Principal");
+        primaryStage.setTitle("Welocome Page");
         primaryStage.show();
     }
 
