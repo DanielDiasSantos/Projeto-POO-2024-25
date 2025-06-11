@@ -6,12 +6,16 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class BurgerBuilderFX extends Application {
 
@@ -54,9 +58,15 @@ public class BurgerBuilderFX extends Application {
         bottomBox.setPadding(new Insets(10));
 
         Button addBtn = new Button("Adicionar Ingrediente");
+        addBtn.setOnAction(e -> addIngredientPopUp());
+
+
         Button removeBtn = new Button("Remover Meio");
+
         Button substituteBtn = new Button("Substituir Meio");
+
         Button exitBtn = new Button("Voltar");
+
         bottomBox.getChildren().addAll(addBtn, removeBtn, substituteBtn, exitBtn);
         root.setBottom(bottomBox);
 
@@ -73,6 +83,46 @@ public class BurgerBuilderFX extends Application {
 
     //----------------------------------------------------------------------------
     //falta aqui o addButton.setOnAction...
+
+    private void addIngredientPopUp(){
+        Stage popup = new Stage();
+        popup.setTitle("Adicionar Ingrediente");
+
+        VBox layout = new VBox(10);
+        layout.setPadding(new Insets(15));
+
+        Label label = new Label("Escolhe um ingrediente:");
+        ComboBox<Ingredient> ingredientComboBox = new ComboBox<>();
+        ingredientComboBox.getItems().addAll(Ingredient.values());
+        ingredientComboBox.setPromptText("Selecionar...");
+
+
+        Button confirmarButton = new Button("Confirmar");
+        confirmarButton.setOnAction(e -> {
+            Ingredient selected = ingredientComboBox.getValue();
+            if (selected != null) {
+                try {
+                    burger.add(selected);
+                    System.out.println("Hamburguer atual: " + burger);
+                    updateBurgerView();
+                    updateInfo();
+                    statusLabel.setText("Ingrediente adicionado com sucesso!");
+                    popup.close();
+                } catch (Exception ex) {
+                    statusLabel.setText("Erro ao adicionar ingrediente: " + ex.getMessage());
+                    System.out.println("Erro ao adicionar: " + ex.getMessage());
+                }
+            }
+        });
+
+        layout.getChildren().addAll(label, ingredientComboBox, confirmarButton);
+
+        Scene scene = new Scene(layout, 300, 200);
+        popup.setScene(scene);
+        popup.show();
+
+    }
+
     //----------------------------------------------------------------------------
 
 
