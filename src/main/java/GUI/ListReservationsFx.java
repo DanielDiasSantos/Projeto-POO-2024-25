@@ -19,13 +19,13 @@ public class ListReservationsFx {
         root.setPadding(new Insets(20));
         root.setAlignment(Pos.TOP_CENTER);
 
-        Label salaLabel = new Label("🟩 Estado da Sala (F=Livre, R=Reservado, B=Bloqueado):");
+        Label salaLabel = new Label(" Estado da Sala (F=Livre, R=Reservado, B=Bloqueado):");
         TextArea salaArea = new TextArea();
         salaArea.setEditable(false);
         salaArea.setPrefRowCount(10);
         salaArea.setStyle("-fx-font-family: monospace;");
 
-        Label reservasLabel = new Label("📋 Reservas Ativas:");
+        Label reservasLabel = new Label(" Reservas Ativas:");
         TextArea reservasArea = new TextArea();
         reservasArea.setEditable(false);
         reservasArea.setPrefRowCount(10);
