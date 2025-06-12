@@ -6,8 +6,12 @@ import javafx.stage.Stage;
 
 public class AppStart extends Application {
 
+    public static void main(String[] args) {
+        launch(args);
+    }
     @Override
     public void start(Stage primaryStage) {
+
         ConfigScreenFx configScreen = new ConfigScreenFx(primaryStage);
         Scene scene = new Scene(configScreen.getView(), 400, 300);
 
@@ -16,9 +20,7 @@ public class AppStart extends Application {
         primaryStage.show();
     }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+
 
     /*
     public void showWelcomePage(Stage primaryStage){

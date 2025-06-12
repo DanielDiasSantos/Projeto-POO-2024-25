@@ -1,6 +1,7 @@
 package GUI;
 
 import Classes.Space.Reserve;
+import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -15,37 +16,38 @@ import javafx.stage.Stage;
 
 public class CreateReservationFx {
 
-
-    public void start(Stage parentStage) {
+    public CreateReservationFx(RestManager manager) {
         Stage stage = new Stage();
-
         VBox layout = new VBox(15);
         layout.setPadding(new Insets(20));
         layout.setAlignment(Pos.CENTER);
 
-        Text title = new Text("Nova Reserva");
-        title.setFont(Font.font(20));
+        Label label = new Label("Número de pessoas para a reserva:");
+        TextField pessoasField = new TextField();
+        pessoasField.setPromptText("ex: 4");
 
-        Label label = new Label("Número de pessoas:");
-        TextField field = new TextField();
-        Button btnConfirmar = new Button("Reservar");
+        Button criarBtn = new Button("Criar Reserva");
+        Label resultado = new Label();
 
-        Label result = new Label();
-
-        btnConfirmar.setOnAction(e -> {
-           /* try {
-                int numPessoas = Integer.parseInt(field.getText());
-                Reserve reserva = manager.makeReservation(numPessoas);
-                result.setText("Reserva criada: " + reserva.getCode());
+        criarBtn.setOnAction(e -> {
+            try {
+                int pessoas = Integer.parseInt(pessoasField.getText());
+                Reserve reserva = manager.makeReservation(pessoas);
+                if (reserva != null) {
+                    resultado.setText("Reserva criada: " + reserva.getCode());
+                } else {
+                    resultado.setText("⚠️ Falha na reserva.");
+                }
             } catch (Exception ex) {
-                result.setText("Erro: " + ex.getMessage());
-            }*/
+                resultado.setText("Erro: " + ex.getMessage());
+            }
         });
 
-        layout.getChildren().addAll(title, label, field, btnConfirmar, result);
-        stage.setScene(new Scene(layout, 300, 250));
+        layout.getChildren().addAll(label, pessoasField, criarBtn, resultado);
+
+        Scene scene = new Scene(layout, 400, 200);
+        stage.setScene(scene);
         stage.setTitle("Criar Reserva");
-        stage.initOwner(parentStage);
         stage.show();
     }
 }

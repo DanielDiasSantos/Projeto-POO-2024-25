@@ -15,7 +15,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
+import Manager.RestManager;
 
 public class ConfigScreenFx {
 
@@ -24,6 +24,7 @@ public class ConfigScreenFx {
     private Button continuarBtn;
     private static final double WINDOW_WIDTH = 700.0;
     private static final double WINDOW_HEIGHT = 600.0;
+    private RestManager manager;
 
 
     private final Stage stage;
@@ -57,7 +58,7 @@ public class ConfigScreenFx {
             int col = Integer.parseInt(colsField.getText());
             int cap = Integer.parseInt(capField.getText());
 
-            //RestManager manager = new RestManager(lin, col, cap);
+            manager = new RestManager(lin, col, cap);
             showWelcomePage(stage);
 
         });
@@ -81,7 +82,6 @@ public class ConfigScreenFx {
     public Parent getView() {
         return root;
     }
-
 
     public void showWelcomePage(Stage primaryStage){
         BorderPane root = new BorderPane();
@@ -122,9 +122,9 @@ public class ConfigScreenFx {
 
 
         // Eventos
-        //btnCriarReserva.setOnAction(e -> new CreateReservationFx().start(new Stage(), manager));
-        /*btnListarReservas.setOnAction(e -> new ListReservationsFx().start(new Stage()));
-        btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
+        btnCriarReserva.setOnAction(e -> new CreateReservationFx(manager));
+        btnListarReservas.setOnAction(e -> new ListReservationsFx(manager));
+        /*btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
         btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
         btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
         btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
@@ -141,7 +141,7 @@ public class ConfigScreenFx {
             BurgerTypeFX.start(primaryStage);
         });
 
-        // btnSair.setOnAction(e -> Platform.exit());
+        btnSair.setOnAction(e -> Platform.exit());
 
 
         // Adiciona todos os botões ao VBox

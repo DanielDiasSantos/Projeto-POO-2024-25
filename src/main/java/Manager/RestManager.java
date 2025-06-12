@@ -1,8 +1,11 @@
+package Manager;
+
 import AbstractClasses.AbsBeverage;
 import AbstractClasses.Burger;
 import Classes.Beverage.CircularQueue;
 import Classes.Space.Board;
 import Classes.Space.Reserve;
+import java.io.PrintWriter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,11 +61,12 @@ public class RestManager {
        return board.cancelReservation(code);
     }
 
-    public void printBoard() {
-        board.printBoard();
+    public void printBoard(PrintWriter out) {
+        board.printBoard(out);
     }
 
-    public void listReservations() {
+    public void listReservations(PrintWriter out) {
         board.listReservations();
     }
+
 }

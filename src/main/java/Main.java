@@ -5,10 +5,11 @@ import Classes.Beverage.Juice;
 import Classes.Beverage.Soda;
 import Classes.Beverage.Water;
 import Classes.Burguer.*;
-import Classes.Space.Board;
 import Classes.Space.Reserve;
 import Enums.Flavor;
 import Enums.Ingredient;
+import Manager.RestManager;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -17,9 +18,9 @@ import java.util.Scanner;
  * Main
  */
 public class Main {
-    public static void main(String[] args) {
+   /* public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+/*
         System.out.print("Dimensão da sala - linhas (10..25): ");
         int lin = scanner.nextInt();
         System.out.print("Dimensão da sala - colunas (5..20): ");
@@ -55,7 +56,7 @@ public class Main {
                         System.out.println("Falha na reserva.");
                     break;
                 case "2":
-                    manager.printBoard();
+                    //manager.printBoard();
                     manager.listReservations();
                     break;
                 case "3":
@@ -229,5 +230,5 @@ public class Main {
 
         scanner.close();
         System.out.println("Fim da sessão");
-    }
+    }*/
 }

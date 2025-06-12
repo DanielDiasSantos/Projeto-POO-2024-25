@@ -3,6 +3,7 @@ package Classes.Space;
 import Enums.TableState;
 import Exceptions.ReservationException;
 
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -164,6 +165,20 @@ public class Board {
             System.out.println();
         }
     }
+    public void printBoard(PrintWriter out) {
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                switch (grid[r][c].getTableState()) {
+                    case FREE -> System.out.print("F ");
+                    case RESERVED -> System.out.print("R ");
+                    case BLOCKED -> System.out.print("B ");
+                }
+            }
+            out.println();
+        }
+    }
+
+
 
 
     /**
@@ -172,6 +187,12 @@ public class Board {
     public void listReservations() {
         for (Reserve r : reservations) {
             System.out.println(r);
+        }
+    }
+
+    public void listReservations(PrintWriter out) {
+        for (Reserve r : reservations) {
+           out.println(r);
         }
     }
 
