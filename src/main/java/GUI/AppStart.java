@@ -1,33 +1,27 @@
 package GUI;
 
 import javafx.application.Application;
-import javafx.application.Platform;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class AppStart extends Application {
 
-    private static final double WINDOW_WIDTH = 700.0;
-    private static final double WINDOW_HEIGHT = 600.0;
-
-
-
- /*   public static void main(String[] args) {
-        launch(args);
-    }*/
-
     @Override
     public void start(Stage primaryStage) {
+        ConfigScreenFx configScreen = new ConfigScreenFx(primaryStage);
+        Scene scene = new Scene(configScreen.getView(), 400, 300);
 
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Configuração Inicial");
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    /*
+    public void showWelcomePage(Stage primaryStage){
         BorderPane root = new BorderPane();
         VBox centerLayout = new VBox(20);
         centerLayout.setPadding(new Insets(30));
@@ -66,7 +60,7 @@ public class AppStart extends Application {
 
 
         // Eventos
-        btnCriarReserva.setOnAction(e -> new CreateReservationFx().start(primaryStage));
+        //btnCriarReserva.setOnAction(e -> new CreateReservationFx().start(new Stage(), manager));
        /* btnListarReservas.setOnAction(e -> new ListReservationsFx().start(new Stage()));
         btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
         btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
@@ -74,7 +68,7 @@ public class AppStart extends Application {
         btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
         btnServirBebida.setOnAction(e -> new ServeBeverageFx().start(new Stage()));
         btnServirHamburguer.setOnAction(e -> new ServeBurguersFx().start(new Stage()));
-        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage()));*/
+        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage()));
         btnSair.setOnAction(e -> Platform.exit());
 
 
@@ -85,7 +79,7 @@ public class AppStart extends Application {
             BurgerTypeFX.start(primaryStage);
         });
 
-       // btnSair.setOnAction(e -> Platform.exit());
+        // btnSair.setOnAction(e -> Platform.exit());
 
 
         // Adiciona todos os botões ao VBox
@@ -105,5 +99,6 @@ public class AppStart extends Application {
         primaryStage.setTitle("Welcome Page");
         primaryStage.show();
     }
+    */
 
 }
