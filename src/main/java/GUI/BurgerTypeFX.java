@@ -1,4 +1,4 @@
-package Classes;
+package GUI;
 
 import AbstractClasses.Burger;
 import Classes.Burguer.*;
@@ -9,10 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class BurgerTypeFX {

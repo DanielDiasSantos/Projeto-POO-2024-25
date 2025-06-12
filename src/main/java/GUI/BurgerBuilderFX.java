@@ -1,4 +1,4 @@
-package Classes;
+package GUI;
 
 import AbstractClasses.Burger;
 import Enums.Ingredient;
@@ -13,9 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class BurgerBuilderFX extends Application {
 
