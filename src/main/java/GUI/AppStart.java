@@ -19,9 +19,11 @@ public class AppStart extends Application {
     private static final double WINDOW_WIDTH = 700.0;
     private static final double WINDOW_HEIGHT = 600.0;
 
-    public static void main(String[] args) {
+
+
+ /*   public static void main(String[] args) {
         launch(args);
-    }
+    }*/
 
     @Override
     public void start(Stage primaryStage) {
@@ -52,31 +54,38 @@ public class AppStart extends Application {
         buttonsBox.setAlignment(Pos.CENTER);
 
         Button btnCriarReserva = new Button("Criar Reserva");
+        Button btnListarReservas = new Button("Listar Reservas");
+        Button btnCriarHamburguer = new Button("Criar Hambúrguer");
+        Button btnListarHamburgueres = new Button("Listar Hambúrgueres");
+        Button btnCriarBebida = new Button(" Criar Bebida");
+        Button btnListarBebidas = new Button("Listar Bebidas no Tapete");
+        Button btnServirBebida = new Button("Servir Bebida");
+        Button btnServirHamburguer = new Button(" Servir Hambúrguer");
+        Button btnCancelarReserva = new Button("Cancelar Reserva");
+        Button btnSair = new Button("Sair");
+
+
+        // Eventos
+        btnCriarReserva.setOnAction(e -> new CreateReservationFx().start(primaryStage));
+       /* btnListarReservas.setOnAction(e -> new ListReservationsFx().start(new Stage()));
+        btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
+        btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
+        btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
+        btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
+        btnServirBebida.setOnAction(e -> new ServeBeverageFx().start(new Stage()));
+        btnServirHamburguer.setOnAction(e -> new ServeBurguersFx().start(new Stage()));
+        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage()));*/
+        btnSair.setOnAction(e -> Platform.exit());
+
+
         //btnCriarReserva.setOnAction(e -> criarReserva());
 
-        Button btnListarReservas = new Button("Listar Reservas");
-
-        Button btnCriarHamburguer = new Button("Criar Hambúrguer");
         btnCriarHamburguer.setOnAction(e -> {
             BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
             BurgerTypeFX.start(primaryStage);
         });
 
-        Button btnListarHamburgueres = new Button("Listar Hambúrgueres");
-
-        Button btnCriarBebida = new Button(" Criar Bebida");
-
-        Button btnListarBebidas = new Button("Listar Bebidas no Tapete");
-
-        Button btnServirBebida = new Button("Servir Bebida");
-
-        Button btnServirHamburguer = new Button(" Servir Hambúrguer");
-
-        Button btnCancelarReserva = new Button("Cancelar Reserva");
-
-        Button btnSair = new Button("Sair");
-
-        btnSair.setOnAction(e -> Platform.exit());
+       // btnSair.setOnAction(e -> Platform.exit());
 
 
         // Adiciona todos os botões ao VBox
@@ -93,10 +102,8 @@ public class AppStart extends Application {
 
         Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         primaryStage.setScene(scene);
-        primaryStage.setTitle("Welocome Page");
+        primaryStage.setTitle("Welcome Page");
         primaryStage.show();
-
-
     }
 
 }
