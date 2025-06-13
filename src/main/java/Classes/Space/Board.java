@@ -227,4 +227,8 @@ public class Board {
         }
         return true;
     }
+
+    public Table[][] getGrid() {
+        return grid;
+    }
 }
