@@ -65,6 +65,7 @@ public class BurgerBuilderFX extends Application {
         removeBtn.setOnAction(e -> removeIngredientPopUp());
 
         Button substituteBtn = new Button("Substituir Ingrediente");
+        substituteBtn.setOnAction(e -> substituteBtnPopUp());
 
         Button exitBtn = new Button("Voltar");
         exitBtn.setOnAction(e -> {
@@ -180,6 +181,59 @@ public class BurgerBuilderFX extends Application {
 
     //----------------------------------------------------------------------------
 
+
+    //---------------------------Subestituir Ingrediente------------------------------
+
+
+    private void substituteBtnPopUp(){
+        Stage popup = new Stage();
+        popup.setTitle("Subestituir Ingrediente");
+
+        VBox layout = new VBox(10);
+        layout.setPadding(new Insets(15));
+
+        Label label1 = new Label("Escolhe um ingrediente:");
+        ComboBox<Ingredient> currentIngredientComboBox = new ComboBox<>();
+        currentIngredientComboBox.getItems().addAll(burger.getDistinctItems().stream()
+                .filter(ing -> ing != Ingredient.PAO && ing != Ingredient.CARNE)
+                .collect(Collectors.toSet()));
+        currentIngredientComboBox.setPromptText("Selecionar...");
+
+        Label label2 = new Label("Subestituir por que ingrediente:");
+        ComboBox<Ingredient> newIngredientComboBox = new ComboBox<>();
+        newIngredientComboBox.getItems().addAll(Ingredient.values());
+
+
+        Button confirmarButton = new Button("Confirmar");
+        confirmarButton.setOnAction(e -> {
+            Ingredient selected = currentIngredientComboBox.getValue();
+            Ingredient newSelected = newIngredientComboBox.getValue();
+            if (selected != null) {
+                try {
+                    burger.replace(selected, newSelected);
+                    System.out.println("Hamburguer atual: " + burger);
+                    updateBurgerView();
+                    updateInfo();
+                    statusLabel.setText("Ingrediente subestituido com sucesso!");
+                } catch (Exception ex) {
+                    statusLabel.setText("Erro ao subestituir ingrediente: " + ex.getMessage());
+                    System.out.println("Erro ao subestituir: " + ex.getMessage());
+                } finally {
+                    popup.close();
+                }
+            }
+        });
+
+        layout.getChildren().addAll(label1,label2, currentIngredientComboBox, newIngredientComboBox, confirmarButton);
+
+        Scene scene = new Scene(layout, 300, 200);
+        popup.setScene(scene);
+        popup.show();
+
+    }
+
+
+    //----------------------------------------------------------------------------
     private void updateBurgerView() {
         centerBox.getChildren().clear();
         for (Ingredient ing : burger.getItems()) {
