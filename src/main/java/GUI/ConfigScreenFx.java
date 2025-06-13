@@ -31,7 +31,7 @@ public class ConfigScreenFx {
 
     public ConfigScreenFx(Stage stage) {
         this.stage = stage;
-        root = new VBox(10);
+        root = new VBox(30);
         root.setPadding(new Insets(20));
         root.setAlignment(Pos.CENTER);
 
@@ -43,7 +43,7 @@ public class ConfigScreenFx {
         colsField.setPromptText("Colunas (5-20)");
 
         capField = new TextField();
-        capField.setPromptText("Capacidade (>= 8 e par)");
+        capField.setPromptText("Capacidade");
 
         continuarBtn = new Button("Continuar");
         continuarBtn.setDisable(true);
@@ -51,7 +51,7 @@ public class ConfigScreenFx {
         // Verificações
         rowsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
         colsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
-        capField.textProperty().addListener((obs, oldVal, newVal) -> validar());
+        //capField.textProperty().addListener((obs, oldVal, newVal) -> validar());
 
         continuarBtn.setOnAction(e -> {
             int lin = Integer.parseInt(rowsField.getText());
@@ -70,9 +70,8 @@ public class ConfigScreenFx {
         try {
             int lin = Integer.parseInt(rowsField.getText());
             int col = Integer.parseInt(colsField.getText());
-            int cap = Integer.parseInt(capField.getText());
 
-            boolean valid = lin >= 10 && lin <= 25 && col >= 5 && col <= 20 && cap >= 8 && cap % 2 == 0;
+            boolean valid = lin >= 10 && lin <= 25 && col >= 5 && col <= 20;
             continuarBtn.setDisable(!valid);
         } catch (NumberFormatException e) {
             continuarBtn.setDisable(true);

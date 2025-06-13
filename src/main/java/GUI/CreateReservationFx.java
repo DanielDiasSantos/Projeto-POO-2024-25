@@ -36,11 +36,12 @@ public class CreateReservationFx {
                 if (reserva != null) {
                     resultado.setText("Reserva criada: " + reserva.getCode());
                 } else {
-                    resultado.setText("⚠️ Falha na reserva.");
+                    resultado.setText("Falha na reserva.");
                 }
             } catch (Exception ex) {
                 resultado.setText("Erro: " + ex.getMessage());
             }
+            stage.close();
         });
 
         layout.getChildren().addAll(label, pessoasField, criarBtn, resultado);
