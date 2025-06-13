@@ -104,10 +104,11 @@ public class BurgerBuilderFX extends Application {
                     updateBurgerView();
                     updateInfo();
                     statusLabel.setText("Ingrediente adicionado com sucesso!");
-                    popup.close();
                 } catch (Exception ex) {
                     statusLabel.setText("Erro ao adicionar ingrediente: " + ex.getMessage());
                     System.out.println("Erro ao adicionar: " + ex.getMessage());
+                } finally {
+                    popup.close();
                 }
             }
         });
