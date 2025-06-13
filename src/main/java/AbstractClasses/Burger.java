@@ -189,26 +189,6 @@ public abstract class Burger {
 
     }
 
-    //teste de adicionar ingrediente de outra forma-------------------------
-
-/*
-    public void add(Ingredient ingredient){
-        List<Ingredient> tempBurger = new ArrayList<>(layers);
-        int insertIndex = tempBurger.size() / 2;
-        tempBurger.add(insertIndex, ingredient);
-        tempBurger.add(tempBurger.size()- insertIndex, ingredient);
-
-        if(!isValidStructure(tempBurger)) {
-            throw new InvalidBurgerException("Erro: A operação deixou o hambúrguer inválido.");
-        }
-        layers = tempBurger;
-    }
-*/
-
-
-
-    //fim de teste-------------------------------------
-
 
     /**
      * adiciona varios ingredientes simetricamente na ordem dada
@@ -229,7 +209,7 @@ public abstract class Burger {
         for (int i = 0; i < layers.size(); i++){
             if(layers.get(i) == ingredient){
                 layers.remove(i);
-                i--;  //recua para nao saltar nenhum indice
+                  //recua para nao saltar nenhum indice
             }
         }
         if (!isBurgerOk()) {

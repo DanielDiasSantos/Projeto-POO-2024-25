@@ -15,6 +15,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.util.stream.Collectors;
+
 public class BurgerBuilderFX extends Application {
 
     private static final double WINDOW_WIDTH = 700.0;
@@ -60,6 +62,7 @@ public class BurgerBuilderFX extends Application {
 
 
         Button removeBtn = new Button("Remover Ingrediente");
+        removeBtn.setOnAction(e -> removeIngredientPopUp());
 
         Button substituteBtn = new Button("Substituir Ingrediente");
 
@@ -84,8 +87,7 @@ public class BurgerBuilderFX extends Application {
 
 
 
-    //----------------------------------------------------------------------------
-    //falta aqui o addButton.setOnAction...
+    //--------------------------------Adicionar Ingrediente-------------------------------------------
 
     private void addIngredientPopUp(){
         Stage popup = new Stage();
@@ -130,6 +132,53 @@ public class BurgerBuilderFX extends Application {
     //----------------------------------------------------------------------------
 
 
+    //---------------------------Remover Ingrediente------------------------------
+
+
+    private void removeIngredientPopUp(){
+        Stage popup = new Stage();
+        popup.setTitle("Remover Ingrediente");
+
+        VBox layout = new VBox(10);
+        layout.setPadding(new Insets(15));
+
+        Label label = new Label("Escolhe um ingrediente:");
+        ComboBox<Ingredient> ingredientComboBox = new ComboBox<>();
+        ingredientComboBox.getItems().addAll(burger.getDistinctItems().stream()
+                .filter(ing -> ing != Ingredient.PAO && ing != Ingredient.CARNE)
+                .collect(Collectors.toSet()));
+        ingredientComboBox.setPromptText("Selecionar...");
+
+
+        Button confirmarButton = new Button("Confirmar");
+        confirmarButton.setOnAction(e -> {
+            Ingredient selected = ingredientComboBox.getValue();
+            if (selected != null) {
+                try {
+                    burger.remove(selected);
+                    System.out.println("Hamburguer atual: " + burger);
+                    updateBurgerView();
+                    updateInfo();
+                    statusLabel.setText("Ingrediente removido com sucesso!");
+                } catch (Exception ex) {
+                    statusLabel.setText("Erro ao remover ingrediente: " + ex.getMessage());
+                    System.out.println("Erro ao remover: " + ex.getMessage());
+                } finally {
+                    popup.close();
+                }
+            }
+        });
+
+        layout.getChildren().addAll(label, ingredientComboBox, confirmarButton);
+
+        Scene scene = new Scene(layout, 300, 200);
+        popup.setScene(scene);
+        popup.show();
+
+    }
+
+
+    //----------------------------------------------------------------------------
 
     private void updateBurgerView() {
         centerBox.getChildren().clear();
