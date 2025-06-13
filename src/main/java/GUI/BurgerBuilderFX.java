@@ -3,6 +3,7 @@ package GUI;
 import AbstractClasses.Burger;
 import Enums.Ingredient;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -58,11 +59,16 @@ public class BurgerBuilderFX extends Application {
         addBtn.setOnAction(e -> addIngredientPopUp());
 
 
-        Button removeBtn = new Button("Remover Meio");
+        Button removeBtn = new Button("Remover Ingrediente");
 
-        Button substituteBtn = new Button("Substituir Meio");
+        Button substituteBtn = new Button("Substituir Ingrediente");
 
         Button exitBtn = new Button("Voltar");
+        exitBtn.setOnAction(e -> {
+            Stage stage = (Stage) exitBtn.getScene().getWindow();
+            BurgerTypeFX.start(stage); // voltar à tela anterior
+        });
+
 
         bottomBox.getChildren().addAll(addBtn, removeBtn, substituteBtn, exitBtn);
         root.setBottom(bottomBox);

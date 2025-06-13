@@ -81,7 +81,6 @@ public class BurgerTypeFX {
                 ex.printStackTrace();
             }
             primaryStage.close();
-            System.out.print("partiu aqui");
         });
 
 
