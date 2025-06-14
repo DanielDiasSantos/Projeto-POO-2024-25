@@ -11,6 +11,7 @@ public class AppStart extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
     @Override
     public void start(Stage primaryStage) {
 
@@ -21,88 +22,4 @@ public class AppStart extends Application {
         primaryStage.setTitle("Configuração Inicial");
         primaryStage.show();
     }
-
-
-
-    /*
-    public void showWelcomePage(Stage primaryStage){
-        BorderPane root = new BorderPane();
-        VBox centerLayout = new VBox(20);
-        centerLayout.setPadding(new Insets(30));
-        centerLayout.setAlignment(Pos.TOP_CENTER);
-
-        //welcome
-        Text welcomeText = new Text("Welcome");
-        welcomeText.setFont(Font.font("SansSerif", 40));
-
-        //Logo
-        ImageView logoView = new ImageView();
-        try {
-            Image logo = new Image("imagens/digitalBurgerLogo.png");
-            logoView.setImage(logo);
-            logoView.setFitWidth(400);
-            logoView.setPreserveRatio(true);
-        } catch (Exception e) {
-            System.out.println("erro ao carregar logo");
-        }
-
-        //butões----------------------------------------------------
-
-        VBox buttonsBox = new VBox(10);
-        buttonsBox.setAlignment(Pos.CENTER);
-
-        Button btnCriarReserva = new Button("Criar Reserva");
-        Button btnListarReservas = new Button("Listar Reservas");
-        Button btnCriarHamburguer = new Button("Criar Hambúrguer");
-        Button btnListarHamburgueres = new Button("Listar Hambúrgueres");
-        Button btnCriarBebida = new Button(" Criar Bebida");
-        Button btnListarBebidas = new Button("Listar Bebidas no Tapete");
-        Button btnServirBebida = new Button("Servir Bebida");
-        Button btnServirHamburguer = new Button(" Servir Hambúrguer");
-        Button btnCancelarReserva = new Button("Cancelar Reserva");
-        Button btnSair = new Button("Sair");
-
-
-        // Eventos
-        //btnCriarReserva.setOnAction(e -> new CreateReservationFx().start(new Stage(), manager));
-       /* btnListarReservas.setOnAction(e -> new ListReservationsFx().start(new Stage()));
-        btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
-        btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
-        btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
-        btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
-        btnServirBebida.setOnAction(e -> new ServeBeverageFx().start(new Stage()));
-        btnServirHamburguer.setOnAction(e -> new ServeBurguersFx().start(new Stage()));
-        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage()));
-        btnSair.setOnAction(e -> Platform.exit());
-
-
-        //btnCriarReserva.setOnAction(e -> criarReserva());
-
-        btnCriarHamburguer.setOnAction(e -> {
-            BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
-            BurgerTypeFX.start(primaryStage);
-        });
-
-        // btnSair.setOnAction(e -> Platform.exit());
-
-
-        // Adiciona todos os botões ao VBox
-        buttonsBox.getChildren().addAll(
-                btnCriarReserva, btnListarReservas, btnCriarHamburguer, btnListarHamburgueres,
-                btnCriarBebida, btnListarBebidas, btnServirBebida, btnServirHamburguer,
-                btnCancelarReserva, btnSair
-        );
-
-        //butões----------------------------------------------------
-
-        centerLayout.getChildren().addAll(welcomeText, logoView, buttonsBox);
-        root.setCenter(centerLayout);
-
-        Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Welcome Page");
-        primaryStage.show();
-    }
-    */
-
 }
