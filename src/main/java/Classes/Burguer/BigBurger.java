@@ -37,4 +37,13 @@ public class BigBurger extends Burger {
         layers.add(Ingredient.PAO);
         return layers;
     }
+
+    @Override
+    public Burger copy() {
+        BigBurger copy = new BigBurger(); // chama o construtor base com estrutura normal
+        copy.setLayers(new ArrayList<>(getItems())); // copia o estado atual completo
+        return copy;
+    }
+
+
 }

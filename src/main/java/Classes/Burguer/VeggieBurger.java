@@ -67,4 +67,11 @@ public class VeggieBurger extends Burger {
                 ingredient == Ingredient.OVO ||
                 ingredient == Ingredient.KETCHUP;
     }
+
+    @Override
+    public Burger copy() {
+        VeggieBurger copy = new VeggieBurger();
+        copy.setLayers(new ArrayList<>(getItems()));
+        return copy;
+    }
 }

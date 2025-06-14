@@ -171,8 +171,8 @@ public class ConfigScreenFx {
         btnListarReservas.setOnAction(e -> new ListReservationsFx(manager));
         btnListarReservas.setOnAction(e -> new ListReservationsFx(manager));
         btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
-        /*btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
-        btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
+        btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
+        /*btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
         btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
         btnServirBebida.setOnAction(e -> new ServeBeverageFx().start(new Stage()));
         btnServirHamburguer.setOnAction(e -> new ServeBurguersFx().start(new Stage()));

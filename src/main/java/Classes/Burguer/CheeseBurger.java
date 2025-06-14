@@ -64,5 +64,12 @@ public class CheeseBurger extends Burger {
         }
         super.addAll(ingredients);
     }
+
+    @Override
+    public Burger copy() {
+        CheeseBurger copy = new CheeseBurger();
+        copy.setLayers(new ArrayList<>(getItems()));
+        return copy;
+    }
 }
 

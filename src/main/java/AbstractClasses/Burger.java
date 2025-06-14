@@ -332,4 +332,6 @@ public abstract class Burger {
             throw new InvalidBurgerException("Substituição falhada: estrutura inválida.");
         }
     }
+
+    public abstract Burger copy();
 }

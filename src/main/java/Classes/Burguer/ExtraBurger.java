@@ -90,6 +90,14 @@ public class ExtraBurger extends Burger {
     }
 
 
+    @Override
+    public Burger copy() {
+        ExtraBurger copy = new ExtraBurger();
+        copy.setLayers(new ArrayList<>(getItems()));
+        return copy;
+    }
+
+
 
 //extra burguer antigo
 

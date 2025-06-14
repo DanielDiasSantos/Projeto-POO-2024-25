@@ -1,6 +1,8 @@
 package GUI;
 
 import AbstractClasses.Burger;
+import Classes.Burguer.BurgerRegistry;
+import Classes.Burguer.BurgerRegistry;
 import Enums.Ingredient;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -73,8 +75,16 @@ public class BurgerBuilderFX extends Application {
             BurgerTypeFX.start(stage); // voltar à tela anterior
         });
 
+        Button confirmBurgerBtn = new Button("Guardar");
+        confirmBurgerBtn.setOnAction(e -> {
+            Burger currentBurger = burger.copy();
+            BurgerRegistry.addBurger(currentBurger);
+            Stage stage = (Stage) confirmBurgerBtn.getScene().getWindow();
+            BurgerTypeFX.start(stage);
+        });
 
-        bottomBox.getChildren().addAll(addBtn, removeBtn, substituteBtn, exitBtn);
+
+        bottomBox.getChildren().addAll(addBtn, removeBtn, substituteBtn, exitBtn, confirmBurgerBtn);
         root.setBottom(bottomBox);
 
 

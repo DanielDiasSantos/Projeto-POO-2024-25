@@ -40,4 +40,9 @@ public class SimpleBurger extends Burger {
         throw new InvalidIngredientException("SimpleBurger não pode ser modificado!");
     }
 
+    @Override
+    public Burger copy() {
+        return new SimpleBurger();
+    }
+
 }
