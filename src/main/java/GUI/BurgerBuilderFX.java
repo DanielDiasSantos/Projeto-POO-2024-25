@@ -16,6 +16,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
+import Classes.Burguer.VeggieBurger;
 
 import java.util.stream.Collectors;
 
@@ -109,7 +110,15 @@ public class BurgerBuilderFX extends Application {
 
         Label label = new Label("Escolhe um ingrediente:");
         ComboBox<Ingredient> ingredientComboBox = new ComboBox<>();
-        ingredientComboBox.getItems().addAll(Ingredient.values());
+
+        if (burger instanceof VeggieBurger) {
+            ingredientComboBox.getItems().addAll(
+                    java.util.Arrays.stream(Ingredient.values())
+                            .filter(i -> !VeggieBurger.isForbidden(i))
+                            .toList());
+        } else {
+            ingredientComboBox.getItems().addAll(Ingredient.values());
+        }
         ingredientComboBox.setPromptText("Selecionar...");
 
 
@@ -209,10 +218,17 @@ public class BurgerBuilderFX extends Application {
                 .collect(Collectors.toSet()));
         currentIngredientComboBox.setPromptText("Selecionar...");
 
+
         Label label2 = new Label("Subestituir por que ingrediente:");
         ComboBox<Ingredient> newIngredientComboBox = new ComboBox<>();
-        newIngredientComboBox.getItems().addAll(Ingredient.values());
-
+        if (burger instanceof VeggieBurger) {
+            newIngredientComboBox.getItems().addAll(
+                    java.util.Arrays.stream(Ingredient.values())
+                            .filter(i -> !VeggieBurger.isForbidden(i))
+                            .toList());
+        } else {
+            newIngredientComboBox.getItems().addAll(Ingredient.values());
+        }
 
         Button confirmarButton = new Button("Confirmar");
         confirmarButton.setOnAction(e -> {
