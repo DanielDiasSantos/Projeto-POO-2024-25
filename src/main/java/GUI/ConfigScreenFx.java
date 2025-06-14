@@ -24,8 +24,8 @@ public class ConfigScreenFx {
     private VBox root;
     private TextField rowsField, colsField, capField;
     private Button continuarBtn;
-    private static final double WINDOW_WIDTH = 700.0;
-    private static final double WINDOW_HEIGHT = 600.0;
+    private static final double WINDOW_WIDTH = 1000.0;
+    private static final double WINDOW_HEIGHT = 750.0;
     private RestManager manager;
 
     private final Stage stage;
@@ -133,7 +133,7 @@ public class ConfigScreenFx {
         try {
             Image logo = new Image("imagens/digitalBurgerLogo.png");
             logoView.setImage(logo);
-            logoView.setFitWidth(400);
+            logoView.setFitWidth(500);
             logoView.setPreserveRatio(true);
         } catch (Exception e) {
             System.out.println("Erro ao carregar logo");
@@ -190,7 +190,7 @@ public class ConfigScreenFx {
         btnSair.setOnAction(e -> Platform.exit());
 
         // Cena e palco
-        Scene scene = new Scene(root, 800, 400);
+        Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
         stage.setTitle("Layout do Restaurante");
         stage.setScene(scene);
         stage.show();

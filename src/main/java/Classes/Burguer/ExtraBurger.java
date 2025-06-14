@@ -4,19 +4,94 @@ import AbstractClasses.Burger;
 import Enums.Ingredient;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
  * representa um hamburguer "ExtraBurger"
  */
 public class ExtraBurger extends Burger {
+
+    private List<Ingredient> extras = new ArrayList<>();
     /**
      * constroi um Extraburguer com os ingredientes extra fornecidos
+     *
      * @param extras ingredienets a serem adicionados
      */
     public ExtraBurger(Ingredient... extras) {
         super(buildExtraBurger(extras));
+        Collections.addAll(this.extras, extras);
+
+        if(extras.length == 0) {
+            this.extras.add(Ingredient.CARNE);
+        } else {
+            Collections.addAll(this.extras, extras);
+        }
+        setLayers(buildExtraBurger(this.extras));
     }
+
+    private static List<Ingredient> buildExtraBurger(List<Ingredient> extras) {
+        List<Ingredient> layers = new ArrayList<>();
+        layers.add(Ingredient.PAO); //base
+
+        List<Ingredient> duplicated = new ArrayList<>();
+        for(Ingredient ing : extras){
+            duplicated.add(ing);
+            duplicated.add(ing);
+        }
+
+        if(duplicated.isEmpty()) {   //fallback
+            layers.add(Ingredient.CARNE);
+            layers.add(Ingredient.PAO);
+            return layers;
+        }
+
+        //escolher o do meio
+        Ingredient middle = null;
+        if(duplicated.size() % 2 != 0){
+            int middleIndex = duplicated.size()/ 2;
+            middle = duplicated.get(middleIndex);
+            duplicated.remove(middleIndex); //remove um deles
+        }
+
+        int half = duplicated.size() / 2;
+        List<Ingredient> left = duplicated.subList(0, half);
+        List<Ingredient> right = new ArrayList<>(left);
+        Collections.reverse(right);
+
+        layers.addAll(left);
+        if (middle != null) layers.add(middle); // centro único
+        layers.addAll(right);
+
+        layers.add(Ingredient.PAO); // topo
+
+        return layers;
+
+    }
+
+    private static List<Ingredient> buildExtraBurger(Ingredient... extras) {
+        List<Ingredient> list = new ArrayList<>();
+        Collections.addAll(list, extras);
+        return buildExtraBurger(list);
+    }
+
+    @Override
+    public void add(Ingredient ingredient) {
+        extras.add(ingredient); // adiciona uma vez
+        setLayers(buildExtraBurger(extras));
+    }
+
+    @Override
+    public void remove(Ingredient ingredient) {
+        // Remove as duas cópias ou o centro
+        extras.removeIf(i -> i == ingredient); // remove uma
+        extras.removeIf(i -> i == ingredient); // tenta remover outra se existir
+        setLayers(buildExtraBurger(extras));
+    }
+
+
+
+//extra burguer antigo
 
 
     /**
@@ -24,6 +99,7 @@ public class ExtraBurger extends Burger {
      * @param extras ingredientes extra
      * @return lista de ingredientes formatada
      */
+    /*
     private static List<Ingredient> buildExtraBurger(Ingredient... extras) {
         List<Ingredient> layers = new ArrayList<>();
         layers.add(Ingredient.PAO);  // base
@@ -74,6 +150,7 @@ public class ExtraBurger extends Burger {
      * Garante que o ingrediente central apareca aoenas uma vez para manter a validade do hamburguer
      * @param layers lista de camadas
      */
+    /*
     private static void ajustMiddle(List<Ingredient> layers) {
         int middleIndex = layers.size() / 2;
         Ingredient middleIngredient = layers.get(middleIndex);
@@ -86,5 +163,7 @@ public class ExtraBurger extends Burger {
         if (count > 1) {
             layers.remove(middleIndex);  // remove uma ocorrência para manter só 1.
         }
+
     }
+    */
 }

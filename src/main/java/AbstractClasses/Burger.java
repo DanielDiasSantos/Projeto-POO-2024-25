@@ -13,7 +13,7 @@ import java.util.Set;
  * Classe Abstrata que representa um Hanbúrguer
  */
 public abstract class Burger {
-    private List<Ingredient> layers;
+    protected List<Ingredient> layers;
     private LocalDateTime creationTime;
 
     /**
@@ -188,6 +188,13 @@ public abstract class Burger {
         }
 
     }
+
+    //auxiliar
+    // na classe abstrata Burger
+    protected void setLayers(List<Ingredient> layers) {
+        this.layers = layers;
+    }
+
 
 
     /**
