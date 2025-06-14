@@ -1,5 +1,8 @@
 package GUI;
 
+import GUI.Views.CreateReservationFx;
+import GUI.Views.ListBurguersFx;
+import GUI.Views.ListReservationsFx;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,7 +14,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -24,8 +26,8 @@ public class ConfigScreenFx {
     private VBox root;
     private TextField rowsField, colsField, capField;
     private Button continuarBtn;
-    private static final double WINDOW_WIDTH = 1000.0;
-    private static final double WINDOW_HEIGHT = 750.0;
+    private static final double WINDOW_WIDTH = 700.0;
+    private static final double WINDOW_HEIGHT = 600.0;
     private RestManager manager;
 
     private final Stage stage;
@@ -87,9 +89,49 @@ public class ConfigScreenFx {
         return root;
     }
 
-    public void showWelcomePage(){
+    public void showWelcomePage() {
+
+        MainScreenFx mainScreen = new MainScreenFx(manager, stage);
+        Scene scene = new Scene(mainScreen.getRoot(), 1000, 600);
+
+        stage.setScene(scene);
+        stage.setTitle("Digital Burger - Restaurante");
+        stage.show();
+    }
+}
+
+        /*
+        contentContainer = new VBox(20);
+        contentContainer.setAlignment(Pos.TOP_CENTER);
+        contentContainer.setPadding(new Insets(30));
+
+        Text welcomeText = new Text("Welcome");
+        welcomeText.setFont(Font.font("SansSerif", 40));
+
+        ImageView logoView = new ImageView();
+        try {
+            Image logo = new Image("imagens/digitalBurgerLogo.png");
+            logoView.setImage(logo);
+            logoView.setFitWidth(400);
+            logoView.setPreserveRatio(true);
+        } catch (Exception e) {
+            System.out.println("Erro ao carregar logo");
+        }
+
+        contentContainer.getChildren().addAll(welcomeText, logoView);
+
+        layoutPrincipal = new BorderPane();
+        layoutPrincipal.setCenter(contentContainer); // <-- usamos este contentor reutilizável
+        layoutPrincipal.setLeft(criarMenuLateral());
+        layoutPrincipal.setRight(criarMenuDireito());
+
+        Scene cena = new Scene(layoutPrincipal, WINDOW_WIDTH, WINDOW_HEIGHT);
+        stage.setScene(cena);
+
+
         // Pane principal
         BorderPane root = new BorderPane();
+
 
         // Menu lateral (esquerdo)
         Button btnCriarReserva = new Button("Criar Reserva");
@@ -133,7 +175,7 @@ public class ConfigScreenFx {
         try {
             Image logo = new Image("imagens/digitalBurgerLogo.png");
             logoView.setImage(logo);
-            logoView.setFitWidth(500);
+            logoView.setFitWidth(400);
             logoView.setPreserveRatio(true);
         } catch (Exception e) {
             System.out.println("Erro ao carregar logo");
@@ -167,16 +209,16 @@ public class ConfigScreenFx {
 
 
         // Eventos
-        btnCriarReserva.setOnAction(e -> new CreateReservationFx(manager));
+        btnCriarReserva.setOnAction(e -> new CreateReservationFx(manager,mainScreen));
         btnListarReservas.setOnAction(e -> new ListReservationsFx(manager));
         btnListarReservas.setOnAction(e -> new ListReservationsFx(manager));
         btnCriarHamburguer.setOnAction(e -> new BurgerTypeFX().start(new Stage()));
         btnListarHamburgueres.setOnAction(e -> new ListBurguersFx().start(new Stage()));
-        /*btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
+        btnCriarBebida.setOnAction(e -> new CreateBeverageFx().start(new Stage()));
         btnListarBebidas.setOnAction(e -> new ListBeverageFx().start(new Stage()));
         btnServirBebida.setOnAction(e -> new ServeBeverageFx().start(new Stage()));
         btnServirHamburguer.setOnAction(e -> new ServeBurguersFx().start(new Stage()));
-        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage())); */
+        btnCancelarReserva.setOnAction(e -> new CancelReservationFx().start(new Stage()));
         btnSair.setOnAction(e -> Platform.exit());
 
 
@@ -190,11 +232,11 @@ public class ConfigScreenFx {
         btnSair.setOnAction(e -> Platform.exit());
 
         // Cena e palco
-        Scene scene = new Scene(root, WINDOW_WIDTH, WINDOW_HEIGHT);
+        //Scene scene = new Scene(root, 800, 400);
         stage.setTitle("Layout do Restaurante");
         stage.setScene(scene);
         stage.show();
-    }
+    }*/
 
 
 
@@ -281,4 +323,4 @@ public class ConfigScreenFx {
     }*/
 
 
-}
+

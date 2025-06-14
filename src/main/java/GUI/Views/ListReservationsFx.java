@@ -1,4 +1,4 @@
-package GUI;
+package GUI.Views;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

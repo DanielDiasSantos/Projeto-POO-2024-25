@@ -1,4 +1,4 @@
-package GUI;
+package GUI.Views;
 
 public class ServeBurguersFx {
 }

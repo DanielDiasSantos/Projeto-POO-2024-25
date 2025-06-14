@@ -1,24 +1,22 @@
-package GUI;
+package GUI.Views;
 
 import Classes.Space.Reserve;
+import GUI.MainScreenFx;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 
 public class CreateReservationFx {
+    private VBox layout;
+    private Label resultado;
 
-    public CreateReservationFx(RestManager manager) {
-        Stage stage = new Stage();
-        VBox layout = new VBox(15);
+    public CreateReservationFx(RestManager manager, MainScreenFx mainScreen) {
+        layout = new VBox(15);
         layout.setPadding(new Insets(20));
         layout.setAlignment(Pos.CENTER);
 
@@ -41,14 +39,13 @@ public class CreateReservationFx {
             } catch (Exception ex) {
                 resultado.setText("Erro: " + ex.getMessage());
             }
-            stage.close();
+            finally {
+
+            }
         });
-
         layout.getChildren().addAll(label, pessoasField, criarBtn, resultado);
-
-        Scene scene = new Scene(layout, 400, 200);
-        stage.setScene(scene);
-        stage.setTitle("Criar Reserva");
-        stage.show();
+    }
+    public VBox getView(){
+        return layout;
     }
 }
