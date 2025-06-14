@@ -2,12 +2,15 @@ package GUI;
 
 import GUI.Components.BoardView;
 import GUI.Views.CreateReservationFx;
+import GUI.Views.ListBurguersFx;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
@@ -78,14 +81,20 @@ public class MainScreenFx {
 
         btnCriarHamburguer.setOnAction(e -> {
             BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
-            BurgerTypeFX.start(stage);
-        });
-        /*
-        btnListarHamburgueres.setOnAction(e -> {
-            ListBurguersFx view = new ListBurguersFx(manager);
-            setConteudoCentro(view.getView());
+            Stage modalStage = new Stage();
+            modalStage.initOwner(stage);
+            modalStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+
+            BurgerTypeFX.start(modalStage);
+            modalStage.showAndWait();
         });
 
+        btnListarHamburgueres.setOnAction(e -> {
+            ListBurguersFx view = new ListBurguersFx();
+            Stage newStage = new Stage();
+            view.start(newStage);
+        });
+        /*
         btnCriarBebida.setOnAction(e -> {
             CreateBeverageFx view = new CreateBeverageFx(manager, this);
             setConteudoCentro(view.getView());
@@ -124,9 +133,21 @@ public class MainScreenFx {
         conteudoCentro.setAlignment(Pos.CENTER);
         conteudoCentro.setPadding(new Insets(20));
 
+        //logo
+        ImageView logoView = new ImageView();
+        try {
+            Image logo = new Image("imagens/digitalBurgerLogo.png");
+            logoView.setImage(logo);
+            logoView.setFitWidth(400);
+            logoView.setPreserveRatio(true);
+        } catch (Exception e) {
+            System.out.println("erro ao carregar logo");
+        }
+
         Text welcome = new Text("Bem-vindo ao Digital Burger");
         welcome.setFont(Font.font(24));
         conteudoCentro.getChildren().add(welcome);
+        conteudoCentro.getChildren().add(logoView);
 
         root.setCenter(conteudoCentro);
     }

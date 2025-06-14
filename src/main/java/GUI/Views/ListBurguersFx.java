@@ -2,6 +2,7 @@ package GUI.Views;
 
 import AbstractClasses.Burger;
 import Classes.Burguer.BurgerRegistry;
+import GUI.BurgerTypeFX;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -23,7 +24,7 @@ public class ListBurguersFx {
                 StringBuilder sb = new StringBuilder();
                 sb.append("Ingredientes: ").append(burger.getItems()).append("\n");
                 sb.append("Calorias: ").append(burger.getCalories()).append(" kcal\n");
-                sb.append("------------");
+                sb.append("-----------------------------------");
 
                 Label burgerLabel = new Label(sb.toString());
                 layout.getChildren().add(burgerLabel);
@@ -31,12 +32,12 @@ public class ListBurguersFx {
 
             Button backBtn = new Button("Voltar");
             backBtn.setOnAction(e -> {
-                //ConfigScreenFx.start(stage); // voltar ao menu principal
+                stage.close();
             });
 
             layout.getChildren().add(backBtn);
 
-            Scene scene = new Scene(layout, 400, 500);
+            Scene scene = new Scene(layout, 300, 300);
             stage.setScene(scene);
             stage.setTitle("Lista de Hamburgueres Guardados");
             stage.show();

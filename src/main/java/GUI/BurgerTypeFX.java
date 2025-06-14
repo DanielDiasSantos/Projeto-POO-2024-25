@@ -10,6 +10,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class BurgerTypeFX {
@@ -74,13 +75,15 @@ public class BurgerTypeFX {
 
             // Iniciar a interface de construção
             BurgerBuilderFX burgerBuilderFX = new BurgerBuilderFX(burger);
+            Stage modalStage = new Stage();
+            modalStage.initOwner(primaryStage);
+            modalStage.initModality(Modality.APPLICATION_MODAL);
             try {
-                burgerBuilderFX.start(new Stage());
-
+                burgerBuilderFX.start(modalStage);
+                modalStage.show();
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
-            primaryStage.close();
         });
 
 
@@ -89,8 +92,8 @@ public class BurgerTypeFX {
         // Botão para voltar
         Button voltarButton = new Button("Voltar");
         voltarButton.setOnAction(e -> {
-            AppStart app = new AppStart();
-            app.start(primaryStage); // voltar à tela principal
+            Stage stage = (Stage) voltarButton.getScene().getWindow();
+            stage.close();
         });
 
         layout.getChildren().addAll(logoView, burgerTypeComboBox,confirmBurgerButton, voltarButton);
