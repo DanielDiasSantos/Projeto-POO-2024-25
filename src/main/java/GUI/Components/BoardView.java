@@ -19,18 +19,7 @@ public class BoardView {
         grid.setHgap(5);
         grid.setVgap(5);
         grid.setPadding(new Insets(10));
-        /*
-        int rows = manager.getNumRows();
-        int cols = manager.getNumCols();
 
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
-                Label lugar = new Label("L");
-                lugar.setMinSize(30, 30);
-                lugar.setStyle("-fx-border-color: gray; -fx-alignment: center;");
-                grid.add(lugar, j, i);
-            }
-        }*/
         return grid;
     }
 }

@@ -16,10 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.*;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Optional;
-
-import java.io.*;
 
 
 public class ReservationUI {
@@ -34,6 +31,7 @@ public class ReservationUI {
         this.reserveObservableList = FXCollections.observableArrayList();
         this.table = new TableView<>();
         this.inputArea = new TextArea();
+
     }
 
     public void show(Stage stage){
@@ -45,8 +43,16 @@ public class ReservationUI {
 
         // Centro: tabela
         setScreen();
-        root.setCenter(table);
 
+        HBox centerBox = new HBox(20);
+        centerBox.setPadding(new Insets(10));
+        boardGrid = createBoardGrid();
+        centerBox.getChildren().addAll(table, boardGrid);
+
+
+        root.setCenter(centerBox);
+
+        setScreen();
         // Direita: botões de ação
         VBox botoes = new VBox(10);
         botoes.setPadding(new Insets(10));
@@ -64,8 +70,7 @@ public class ReservationUI {
         exportar.setOnAction(e -> exportFile(stage));
 
         Button cancelar = new Button("Cancelar Reserva");
-        cancelar.setOnAction(e -> {cancelReseration(); refreshSala();});
-
+        cancelar.setOnAction(e -> {cancelReservation(); refreshSala();});
 
         Button limpar = new Button("Limpar Tudo");
         limpar.setOnAction(e -> {clearAll(); refreshSala();});
@@ -107,24 +112,16 @@ public class ReservationUI {
         colNome.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getClientName()));
         colPessoas.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getNumPersons()));
 
+        TableColumn<Reserve, String> colHora = new TableColumn<>("Data/Hora");
+        colHora.setCellValueFactory(data ->
+                new ReadOnlyStringWrapper(
+                        data.getValue().getDateTime().toLocalDate() + " " +
+                                String.format("%02d:%02d", data.getValue().getDateTime().getHour(), data.getValue().getDateTime().getMinute())
+                )
+        );
 
-        table.getColumns().addAll(colCode, colNome, colPessoas);
+        table.getColumns().addAll(colCode, colNome, colPessoas,colHora);
         table.setItems(reserveObservableList);
-
-//        TableColumn<Reserve, String> colCode = new TableColumn<>("Código");
-//        colCode.setCellValueFactory(r -> javafx.beans.property.SimpleStringProperty
-//                .simpleStringProperty(r.getValue().getCode()));
-//
-//        TableColumn<Reserve, String> colNome = new TableColumn<>("Nome Cliente");
-//        colNome.setCellValueFactory(r -> javafx.beans.property.SimpleStringProperty
-//                .simpleStringProperty(r.getValue().getClientName()));
-//
-//        TableColumn<Reserve, Integer> colPessoas = new TableColumn<>("Pessoas");
-//        colPessoas.setCellValueFactory(r -> javafx.beans.property.SimpleIntegerProperty
-//                .asObject(r.getValue().getNumPersons()));
-//
-//        table.setItems(reserveObservableList);
-//        table.getColumns().addAll(colCode, colNome, colPessoas);
     }
 
     private void createReservation() {
@@ -176,7 +173,7 @@ public class ReservationUI {
         }
     }
 
-    private void cancelReseration() {
+    private void cancelReservation() {
         Reserve sel = table.getSelectionModel().getSelectedItem();
         if (sel == null) return;
         if (manager.cancelReservation(sel.getCode())) {
@@ -277,13 +274,13 @@ public class ReservationUI {
 
     private void refreshSala() {
         GridPane novaGrid = createBoardGrid();
-        if (boardGrid != null && boardGrid.getParent() instanceof VBox parent) {
+        if (boardGrid != null) {
+            Pane parent = (Pane) boardGrid.getParent();
+            int index = parent.getChildren().indexOf(boardGrid);
             parent.getChildren().remove(boardGrid);
-            parent.getChildren().add(novaGrid);
+            parent.getChildren().add(index, novaGrid);
             boardGrid = novaGrid;
         }
     }
-
-
 }
 

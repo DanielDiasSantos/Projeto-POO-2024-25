@@ -27,6 +27,7 @@ public class Reserve {
         this.numPersons = numPersons;
         this.dateTime = dateTime;
         this.reservedTables = reservedTables;
+        this.clientName = clientName;
     }
 
     /**
@@ -50,7 +51,7 @@ public class Reserve {
     }
 
     public String getClientName(){
-        return this.clientName;
+        return clientName;
     }
 
     public void setNumPersons(int numPersons){
