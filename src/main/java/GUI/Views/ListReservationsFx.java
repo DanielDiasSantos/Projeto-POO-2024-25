@@ -11,8 +11,17 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 
 public class ListReservationsFx {
+
+
+    private final RestManager manager;
+
     public ListReservationsFx(RestManager manager) {
-        Stage stage = new Stage();
+        this.manager = manager;
+    }
+
+
+    public void start(Stage stage) {
+
         stage.setTitle("Estado da Sala & Reservas");
 
         VBox root = new VBox(20);

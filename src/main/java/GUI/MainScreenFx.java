@@ -1,19 +1,24 @@
 package GUI;
 
+import Classes.Space.Reserve;
 import GUI.Components.BoardView;
 import GUI.Views.CreateReservationFx;
 import GUI.Views.ListBurguersFx;
+import GUI.Views.ListReservationsFx;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class MainScreenFx {
@@ -73,11 +78,10 @@ public class MainScreenFx {
             CreateReservationFx view = new CreateReservationFx(manager, this);
             setConteudoCentro(view.getView());
         });
-        /*
+
         btnListarReservas.setOnAction(e -> {
-            ListReservationsFx view = new ListReservationsFx(manager);
-            setConteudoCentro(view.getView());
-        }); */
+            showReservesPopUp();
+        });
 
         btnCriarHamburguer.setOnAction(e -> {
             BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
@@ -127,6 +131,7 @@ public class MainScreenFx {
 
         root.setLeft(menu);
     }
+
 
     private void criarCentro() {
         conteudoCentro = new VBox(20);
@@ -189,4 +194,38 @@ public class MainScreenFx {
         filaBox.setStyle("-fx-border-color: black;");
         root.setBottom(filaBox);
     }
+
+
+
+    //aqui estava a trabalhar numa forma de mostrar a sala
+    // e as reservas num pop up que apreceria do lado direito do menu principal mesmo em cima do menu
+    private void showReservesPopUp() {
+        Stage ReservesPopUpStage = new Stage();
+        ReservesPopUpStage.setTitle("Reservas Atuais");
+
+        VBox layout = new VBox(10);
+        layout.setPadding(new Insets(10));
+
+        //---------------
+
+        //Aqui colocar a grid da sala
+
+        //---------------
+
+        /*
+        ListView<String> listaReservas = new ListView<>();
+        for (Reserve r : manager.listReservations()) {
+            listaReservas.getItems().add(r.toString());
+        }
+        */
+        layout.getChildren().addAll(new Label("Reservas Feitas:"));
+
+        Scene popupScene = new Scene(layout, 400, 500);
+        ReservesPopUpStage.setScene(popupScene);
+        ReservesPopUpStage.initModality(Modality.APPLICATION_MODAL); // bloqueia interação com a janela principal
+        ReservesPopUpStage.showAndWait();
+    }
+
+
+
 }
