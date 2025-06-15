@@ -1,9 +1,7 @@
 package GUI;
 
 import GUI.Components.BoardView;
-import GUI.Views.CreateReservationFx;
-import GUI.Views.ListBurguersFx;
-import GUI.Views.ListReservationsFx;
+import GUI.Views.*;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -91,16 +89,18 @@ public class MainScreenFx {
             Stage newStage = new Stage();
             view.start(newStage);
         });
-//
-//        btnCriarBebida.setOnAction(e -> {
-//            CreateBeverageFx view = new CreateBeverageFx(manager, this);
-//            setConteudoCentro(view.getView());
-//        });
-//
-//        btnListarBebidas.setOnAction(e -> {
-//            ListBeverageFx view = new ListBeverageFx(manager);
-//            setConteudoCentro(view.getView());
-//        });
+
+       btnCriarBebida.setOnAction(e -> {
+           CreateBeverageFX view = new CreateBeverageFX();
+            Stage newStage = new Stage();
+            view.start(newStage);
+        });
+
+        btnListarBebidas.setOnAction(e -> {
+            ListBeverageFx view = new ListBeverageFx();
+            Stage newStage = new Stage();
+            view.start(newStage);
+        });
 //
 //        btnServirBebida.setOnAction(e -> {
 //            ServeBeverageFx view = new ServeBeverageFx(manager, this);

@@ -42,16 +42,12 @@ public class Soda extends AbsBeverage {
 
     @Override
     public String getName() {
-        return "Refrigerante";
+        return (isDiet ? "Lite Soda " : "Soda ") + (flavor == Flavor.LIMAO ? "Limão" : "Laranja");
     }
 
     @Override
     public String toString(){
-        if (isDiet){
-            return "Refrigerante de " + getFlavor() + " sem açúcar.";
-        }
-        return "Refrigerante de " + getFlavor() +".";
-
+        return getName();
     }
 }
 
