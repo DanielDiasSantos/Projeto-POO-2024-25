@@ -81,7 +81,7 @@ public class BurgerBuilderFX extends Application {
             Burger currentBurger = burger.copy();
             BurgerRegistry.addBurger(currentBurger);
             Stage stage = (Stage) confirmBurgerBtn.getScene().getWindow();
-            BurgerTypeFX.showBurgerTypeWindow(stage);
+            stage.close();
         });
 
 
