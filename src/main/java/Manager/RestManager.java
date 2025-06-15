@@ -64,8 +64,15 @@ public class RestManager {
     public void printBoard(PrintWriter out) {
         board.printBoard(out);
     }
+    public void printBoard() {
+        board.printBoard();
+    }
 
-    public void listReservations(PrintWriter out) {
+    public void listReservations() {
+        board.listReservations();
+    }
+
+    public void listReservations(PrintWriter out){
         board.listReservations();
     }
 
