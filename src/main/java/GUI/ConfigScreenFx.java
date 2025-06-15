@@ -46,7 +46,8 @@ public class ConfigScreenFx {
         colsField.setPromptText("Colunas (5-20)");
 
         capField = new TextField();
-        capField.setPromptText("Capacidade");
+        capField.setPromptText("Capacidade (>= 8 e par)");
+
 
         continuarBtn = new Button("Continuar");
         continuarBtn.setDisable(true);
@@ -54,7 +55,7 @@ public class ConfigScreenFx {
         // Verificações
         rowsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
         colsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
-        //capField.textProperty().addListener((obs, oldVal, newVal) -> validar());
+        capField.textProperty().addListener((obs, oldVal, newVal) -> validar());
 
         continuarBtn.setOnAction(e -> {
             try {
@@ -77,8 +78,8 @@ public class ConfigScreenFx {
         try {
             int lin = Integer.parseInt(rowsField.getText());
             int col = Integer.parseInt(colsField.getText());
-
-            boolean valid = lin >= 10 && lin <= 25 && col >= 5 && col <= 20;
+            int cap = Integer.parseInt(capField.getText());
+            boolean valid = lin >= 10 && lin <= 25 && col >= 5 && col <= 20 && cap >= 8 && cap % 2 == 0;
             continuarBtn.setDisable(!valid);
         } catch (NumberFormatException e) {
             continuarBtn.setDisable(true);
