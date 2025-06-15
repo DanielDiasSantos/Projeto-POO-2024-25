@@ -23,8 +23,8 @@ public class BoardUI extends Application {
         Board board = new Board(10, 10); // exemplo
 
         // Fazer uma reserva (para visualização)
-        board.makeReservation(4);
-        board.makeReservation(6);
+        //board.makeReservation(4);
+        //board.makeReservation(6);
 
         GridPane gridPane = new GridPane();
 

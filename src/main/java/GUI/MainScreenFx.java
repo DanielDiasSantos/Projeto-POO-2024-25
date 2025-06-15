@@ -11,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Pagination;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -36,10 +37,6 @@ public class MainScreenFx {
         criarFilaCircular();
     }
 
-    public Parent getRoot() {
-        return root;
-    }
-
     private void criarMenuLateral() {
         VBox menu = new VBox(10);
         menu.setPadding(new Insets(10));
@@ -47,6 +44,7 @@ public class MainScreenFx {
         menu.setPrefWidth(150);
 
         //Botoes menu lateral
+        Button btnGerirReservas = new Button("Gerir Reseras");
         Button btnCriarReserva = new Button("Criar Reserva");
         Button btnListarReservas = new Button("Listar Reservas");
         Button btnCriarHamburguer = new Button("Criar Hambúrguer");
@@ -59,7 +57,7 @@ public class MainScreenFx {
         Button btnSair = new Button("Sair");
 
         menu.getChildren().addAll(
-                btnCriarReserva,
+                btnGerirReservas,
                 btnListarReservas,
                 btnCriarHamburguer,
                 btnListarHamburgueres,
@@ -72,13 +70,21 @@ public class MainScreenFx {
         );
 
         // Eventos
+        btnGerirReservas.setOnAction(event -> {
+            ReservationUI view = new ReservationUI(manager);
+            Stage stage = new Stage();
+            view.show(stage);
+        });
         btnCriarReserva.setOnAction(e -> {
-            CreateReservationFx view = new CreateReservationFx(manager, this);
-            setConteudoCentro(view.getView());
+            ReservationUI view = new ReservationUI(manager);
+            Stage stage = new Stage();
+            view.show(stage);
         });
 
         btnListarReservas.setOnAction(e -> {
-            showReservesPopUp();
+            ListReservationsFx reservationsFx = new ListReservationsFx(manager);
+            //ListReservationsFx.showReservesPopUp();
+
         });
 
         btnCriarHamburguer.setOnAction(e -> {
@@ -151,7 +157,6 @@ public class MainScreenFx {
         root.setLeft(menu);
     }
 
-
     private void criarCentro() {
         conteudoCentro = new VBox(20);
         conteudoCentro.setAlignment(Pos.CENTER);
@@ -214,37 +219,7 @@ public class MainScreenFx {
         root.setBottom(filaBox);
     }
 
-
-
-    //aqui estava a trabalhar numa forma de mostrar a sala
-    // e as reservas num pop up que apreceria do lado direito do menu principal mesmo em cima do menu
-    private void showReservesPopUp() {
-        Stage ReservesPopUpStage = new Stage();
-        ReservesPopUpStage.setTitle("Reservas Atuais");
-
-        VBox layout = new VBox(10);
-        layout.setPadding(new Insets(10));
-
-        //---------------
-
-        //Aqui colocar a grid da sala
-
-        //---------------
-
-        /*
-        ListView<String> listaReservas = new ListView<>();
-        for (Reserve r : manager.listReservations()) {
-            listaReservas.getItems().add(r.toString());
-        }
-        */
-        layout.getChildren().addAll(new Label("Reservas Feitas:"));
-
-        Scene popupScene = new Scene(layout, 400, 500);
-        ReservesPopUpStage.setScene(popupScene);
-        ReservesPopUpStage.initModality(Modality.APPLICATION_MODAL); // bloqueia interação com a janela principal
-        ReservesPopUpStage.showAndWait();
+    public Parent getRoot() {
+        return root;
     }
-
-
-
 }

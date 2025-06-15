@@ -60,6 +60,9 @@ public class CreateReservationFx {
         Label title = new Label("Criar Reserva");
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
+        TextField clientNameInput = new TextField();
+        clientNameInput.setPromptText("Nome do Cliente");
+
         TextField numPessoasInput = new TextField();
         numPessoasInput.setPromptText("Número de pessoas");
 
@@ -69,6 +72,7 @@ public class CreateReservationFx {
 
         reservarButton.setOnAction(e -> {
             try {
+                String clientName = clientNameInput.getText().trim();
                 int numPessoas = Integer.parseInt(numPessoasInput.getText().trim());
 
                 if (numPessoas <= 0) {
@@ -76,7 +80,7 @@ public class CreateReservationFx {
                     return;
                 }
 
-                Reserve reserva = manager.makeReservation(numPessoas);
+                Reserve reserva = manager.makeReservation(clientName,numPessoas);
                 if (reserva != null) {
                     resultado.setText("Reserva criada com sucesso! Código: " + reserva.getCode());
                 } else {
@@ -88,9 +92,7 @@ public class CreateReservationFx {
             } catch (IllegalStateException ex) {
                 resultado.setText("Erro: " + ex.getMessage());
             }
-            finally {
 
-            }
         });
         layout.getChildren().addAll(title, numPessoasInput, reservarButton, resultado);
     }

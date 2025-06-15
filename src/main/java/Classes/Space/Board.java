@@ -123,7 +123,7 @@ public class Board {
      * @param numPersons numero de pessoas paara sentar
      * @return detalhes da reserva
      */
-    public Reserve makeReservation(int numPersons){
+    public Reserve makeReservation(String clientName, int numPersons){
         int length = (numPersons + 1) / 2; //duas pessoas por mesa
 
         for(int row = 0; row < rows; row++){
@@ -132,7 +132,7 @@ public class Board {
                     String code = generateCode();
                     List<Position> reservedTables = reserveArea(row, colStart, length, code);
                     blockSurroundingArea(row, colStart, length);
-                    Reserve reserve = new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
+                    Reserve reserve = new Reserve(code,clientName, numPersons, java.time.LocalDateTime.now(), reservedTables);
                     reservations.add(reserve);
                     return reserve;
                 }
@@ -227,6 +227,82 @@ public class Board {
         }
         return true;
     }
+
+    public void cleanReservations(){
+        if(reservations != null){
+            reservations.clear();
+        }
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (!grid[i][j].isFree()) {
+                    grid[i][j].release();
+                }
+            }
+        }
+    }
+
+    public void alterReservation(String code, int newNumbOfPersons){
+        Reserve antiga = null;
+        for (Reserve r : reservations){
+            if(r.getCode().equals(code)){
+                antiga = r;
+                break;
+            }
+        }
+        if (antiga == null){
+            throw  new ReservationException("Reserva nao encontrada");
+        }
+        // Remover temporariamente a reserva antiga
+        reservations.remove(antiga);
+        initGrid();
+
+        // Reaplicar todas as reservas exceto a que vai ser alterada
+        for (Reserve r : reservations) {
+            List<Position> posicoes = reserveAreaFromPositionList(r.getReservedTables(), r.getCode());
+            for (Position p : posicoes) {
+                blockSurroundingArea(p.getRow(), p.getCol(), 1);
+            }
+        }
+
+        try {
+            int length = (newNumbOfPersons + 1) / 2;
+            for (int row = 0; row < rows; row++) {
+                for (int colStart = 0; colStart <= cols - length; colStart++) {
+                    if (isAreaFree(row, colStart, length)) {
+                        List<Position> novasPosicoes = reserveArea(row, colStart, length, code);
+                        blockSurroundingArea(row, colStart, length);
+
+                        Reserve nova = new Reserve(code, antiga.getClientName(), newNumbOfPersons,
+                                antiga.getDateTime(), novasPosicoes);
+                        reservations.add(nova);
+                        return;
+                    }
+                }
+            }
+            throw new ReservationException("Sem espaço disponível para atualizar a reserva.");
+        } catch (Exception e) {
+            // Se falhar, reverte à reserva original
+            reservations.add(antiga);
+            cleanReservations();
+            for (Reserve r : reservations) {
+                List<Position> posicoes = reserveAreaFromPositionList(r.getReservedTables(), r.getCode());
+                for (Position p : posicoes) {
+                    blockSurroundingArea(p.getRow(), p.getCol(), 1);
+                }
+            }
+            throw new ReservationException("Erro ao alterar reserva: " + e.getMessage());
+        }
+    }
+
+    private List<Position> reserveAreaFromPositionList(List<Position> posicoes, String code) {
+        List<Position> reservadas = new ArrayList<>();
+        for (Position p : posicoes) {
+            grid[p.getRow()][p.getCol()].reserve(code);
+            reservadas.add(p);
+        }
+        return reservadas;
+    }
+
 
     public Table[][] getGrid() {
         return grid;
