@@ -1,6 +1,5 @@
 package GUI;
 
-import Classes.Space.Reserve;
 import GUI.Components.BoardView;
 import GUI.Views.CreateReservationFx;
 import GUI.Views.ListBurguersFx;
@@ -12,7 +11,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -85,13 +83,34 @@ public class MainScreenFx {
 
         btnCriarHamburguer.setOnAction(e -> {
             BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
-            Stage modalStage = new Stage();
-            modalStage.initOwner(stage);
-            modalStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
-
-            BurgerTypeFX.start(modalStage);
-            modalStage.showAndWait();
+            BurgerTypeFX.start(stage);
         });
+
+       btnListarHamburgueres.setOnAction(e -> {
+            ListBurguersFx view = new ListBurguersFx();
+            Stage newStage = new Stage();
+            view.start(newStage);
+        });
+//
+//        btnCriarBebida.setOnAction(e -> {
+//            CreateBeverageFx view = new CreateBeverageFx(manager, this);
+//            setConteudoCentro(view.getView());
+//        });
+//
+//        btnListarBebidas.setOnAction(e -> {
+//            ListBeverageFx view = new ListBeverageFx(manager);
+//            setConteudoCentro(view.getView());
+//        });
+//
+//        btnServirBebida.setOnAction(e -> {
+//            ServeBeverageFx view = new ServeBeverageFx(manager, this);
+//            setConteudoCentro(view.getView());
+//        });
+//
+//        btnServirHamburguer.setOnAction(e -> {
+//            ServeBurguersFx view = new ServeBurguersFx(manager, this);
+//            setConteudoCentro(view.getView());
+//        });
 
         btnListarHamburgueres.setOnAction(e -> {
             ListBurguersFx view = new ListBurguersFx();

@@ -1,5 +1,6 @@
 package GUI.Views;
 
+import GUI.MainScreenFx;
 import Manager.RestManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,7 +12,7 @@ public class CancelReservationFx {
     private final RestManager manager;
     private VBox layout;
 
-    public CancelReservationFx(RestManager manager, Object mainScreen) {
+    public CancelReservationFx(RestManager manager, MainScreenFx mainScreen) {
         this.manager = manager;
         criarLayout();
     }

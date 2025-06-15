@@ -12,13 +12,11 @@ import java.io.StringWriter;
 
 public class ListReservationsFx {
 
-
     private final RestManager manager;
 
     public ListReservationsFx(RestManager manager) {
         this.manager = manager;
     }
-
 
     public void start(Stage stage) {
 
