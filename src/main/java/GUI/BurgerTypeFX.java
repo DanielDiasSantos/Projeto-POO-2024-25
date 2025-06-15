@@ -18,7 +18,12 @@ public class BurgerTypeFX {
     private static final double WINDOW_WIDTH = 700.0;
     private static final double WINDOW_HEIGHT = 600.0;
 
-    public static void start(Stage primaryStage) {
+    public static void showBurgerTypeWindow(Stage primaryStage) {
+        Stage burgerTypeStage = new Stage();
+        burgerTypeStage.initModality(Modality.APPLICATION_MODAL);
+        burgerTypeStage.initOwner(primaryStage);
+        burgerTypeStage.setTitle("Selecionar Tipo de Hambúrguer");
+
         VBox layout = new VBox(15);
         layout.setPadding(new Insets(20));
         layout.setAlignment(Pos.CENTER);
@@ -92,14 +97,14 @@ public class BurgerTypeFX {
         // Botão para voltar
         Button voltarButton = new Button("Voltar");
         voltarButton.setOnAction(e -> {
-            Stage stage = (Stage) voltarButton.getScene().getWindow();
-            stage.close();
+            burgerTypeStage.close();
         });
 
         layout.getChildren().addAll(logoView, burgerTypeComboBox,confirmBurgerButton, voltarButton);
 
         Scene scene = new Scene(layout,WINDOW_WIDTH, WINDOW_HEIGHT);
-        primaryStage.setScene(scene);
+        burgerTypeStage.setScene(scene);
+        burgerTypeStage.show();
 
     }
 

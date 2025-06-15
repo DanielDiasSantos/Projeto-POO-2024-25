@@ -73,7 +73,7 @@ public class BurgerBuilderFX extends Application {
         Button exitBtn = new Button("Voltar");
         exitBtn.setOnAction(e -> {
             Stage stage = (Stage) exitBtn.getScene().getWindow();
-            BurgerTypeFX.start(stage); // voltar à tela anterior
+            stage.close();
         });
 
         Button confirmBurgerBtn = new Button("Guardar");
@@ -81,7 +81,7 @@ public class BurgerBuilderFX extends Application {
             Burger currentBurger = burger.copy();
             BurgerRegistry.addBurger(currentBurger);
             Stage stage = (Stage) confirmBurgerBtn.getScene().getWindow();
-            BurgerTypeFX.start(stage);
+            BurgerTypeFX.showBurgerTypeWindow(stage);
         });
 
 

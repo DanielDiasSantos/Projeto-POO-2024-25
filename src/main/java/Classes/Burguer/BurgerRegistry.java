@@ -25,4 +25,11 @@ public class BurgerRegistry {
         savedBurgers.clear();
     }
 
+    public static Burger serveBurger() {
+        if(!savedBurgers.isEmpty()) {
+            return savedBurgers.remove(0);
+        }
+        return null;
+    }
+
 }

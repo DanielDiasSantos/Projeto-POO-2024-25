@@ -1,5 +1,9 @@
 package GUI;
 
+import AbstractClasses.AbsBeverage;
+import AbstractClasses.Burger;
+import Classes.Beverage.BeverageRegistry;
+import Classes.Burguer.BurgerRegistry;
 import GUI.Components.BoardView;
 import GUI.Views.*;
 import Manager.RestManager;
@@ -51,19 +55,16 @@ public class MainScreenFx {
         Button btnListarBebidas = new Button("Listar Bebidas");
         Button btnServirBebida = new Button("Servir Bebida");
         Button btnServirHamburguer = new Button("Servir Hambúrguer");
-        Button btnCancelarReserva = new Button("Cancelar Reserva");
         Button btnSair = new Button("Sair");
 
         menu.getChildren().addAll(
                 btnGerirReservas,
-                btnListarReservas,
                 btnCriarHamburguer,
                 btnListarHamburgueres,
                 btnCriarBebida,
                 btnListarBebidas,
                 btnServirBebida,
                 btnServirHamburguer,
-                btnCancelarReserva,
                 btnSair
         );
 
@@ -79,15 +80,10 @@ public class MainScreenFx {
             view.show(stage);
         });
 
-        btnListarReservas.setOnAction(e -> {
-            ListReservationsFx reservationsFx = new ListReservationsFx(manager);
-            //ListReservationsFx.showReservesPopUp();
-
-        });
 
         btnCriarHamburguer.setOnAction(e -> {
             BurgerTypeFX burgerTypeFX = new BurgerTypeFX();
-            BurgerTypeFX.start(stage);
+            BurgerTypeFX.showBurgerTypeWindow(stage);
         });
 
        btnListarHamburgueres.setOnAction(e -> {
@@ -107,47 +103,24 @@ public class MainScreenFx {
             Stage newStage = new Stage();
             view.start(newStage);
         });
-//
-//        btnServirBebida.setOnAction(e -> {
-//            ServeBeverageFx view = new ServeBeverageFx(manager, this);
-//            setConteudoCentro(view.getView());
-//        });
-//
-//        btnServirHamburguer.setOnAction(e -> {
-//            ServeBurguersFx view = new ServeBurguersFx(manager, this);
-//            setConteudoCentro(view.getView());
-//        });
 
-        btnListarHamburgueres.setOnAction(e -> {
+        btnServirBebida.setOnAction(e -> {
+            AbsBeverage beverage = BeverageRegistry.serveBeverage();
+
+            ListBeverageFx view = new ListBeverageFx();
+            Stage newStage = new Stage();
+            view.start(newStage);
+        });
+
+
+        btnServirHamburguer.setOnAction(e -> {
+            Burger served = BurgerRegistry.serveBurger();
+
             ListBurguersFx view = new ListBurguersFx();
             Stage newStage = new Stage();
             view.start(newStage);
         });
-        /*
-        btnCriarBebida.setOnAction(e -> {
-            CreateBeverageFx view = new CreateBeverageFx(manager, this);
-            setConteudoCentro(view.getView());
-        });
 
-        btnListarBebidas.setOnAction(e -> {
-            ListBeverageFx view = new ListBeverageFx(manager);
-            setConteudoCentro(view.getView());
-        });
-
-        btnServirBebida.setOnAction(e -> {
-            ServeBeverageFx view = new ServeBeverageFx(manager, this);
-            setConteudoCentro(view.getView());
-        });
-
-        btnServirHamburguer.setOnAction(e -> {
-            ServeBurguersFx view = new ServeBurguersFx(manager, this);
-            setConteudoCentro(view.getView());
-        });
-
-        btnCancelarReserva.setOnAction(e -> {
-            CancelReservationFx view = new CancelReservationFx(manager, this);
-            setConteudoCentro(view.getView());
-        });*/
 
         btnSair.setOnAction(e -> stage.close());
 

@@ -1,5 +1,7 @@
 package Classes.Beverage;
 
+import AbstractClasses.AbsBeverage;
+import AbstractClasses.Burger;
 import Interfaces.Beverage;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +16,14 @@ public class BeverageRegistry {
 
     public static List<Beverage> getCreatedBeverages() {
         return CreatedBeverages;
+    }
+
+
+    public static AbsBeverage serveBeverage() {
+        if(!CreatedBeverages.isEmpty()) {
+            return (AbsBeverage) CreatedBeverages.remove(0);
+        }
+        return null;
     }
 
 }
