@@ -13,6 +13,7 @@ public class Reserve {
     private int numPersons;
     private final LocalDateTime dateTime;
     private final List<Position> reservedTables;
+    private String clientName;
 
     /**
      * cria uma nova instancia de reserva
@@ -21,7 +22,7 @@ public class Reserve {
      * @param dateTime data e hora jda criação  da reserva
      * @param reservedTables lista de mesas reservadas
      */
-    public Reserve(String code, int numPersons, LocalDateTime dateTime, List<Position> reservedTables) {
+    public Reserve(String code,String clientName, int numPersons, LocalDateTime dateTime, List<Position> reservedTables) {
         this.code = code;
         this.numPersons = numPersons;
         this.dateTime = dateTime;
@@ -39,6 +40,7 @@ public class Reserve {
     public int getNumPersons(){
         return numPersons;
     }
+
     public LocalDateTime getDateTime(){
         return dateTime;
     }
@@ -47,6 +49,13 @@ public class Reserve {
         return reservedTables;
     }
 
+    public String getClientName(){
+        return this.clientName;
+    }
+
+    public void setNumPersons(int numPersons){
+        this.numPersons = numPersons;
+    }
     /**
      * retorna uma descrição textual da reserva
      * @return descrição

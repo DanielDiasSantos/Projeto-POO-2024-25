@@ -53,8 +53,8 @@ public class RestManager {
     }
 
     //Reservation
-    public Reserve makeReservation(int numPeople) {
-        return board.makeReservation(numPeople);
+    public Reserve makeReservation(String clientName,int numPeople) {
+        return board.makeReservation(clientName,numPeople);
     }
 
     public boolean cancelReservation(String code) {
@@ -76,4 +76,15 @@ public class RestManager {
         board.listReservations();
     }
 
+    public void cleanReservations() {
+        board.cleanReservations();
+    }
+
+    public void alterReservation(String code, int newNumberOfPersons){
+        board.alterReservation(code, newNumberOfPersons);
+    }
+
+    public Board getBoard() {
+        return board;
+    }
 }
