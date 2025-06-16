@@ -20,6 +20,11 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * Interface gráfica para criar bebidas.
+ * Permite ao utilizador escolher um tipo de bebida
+ * e adicioná-la ao registo de bebidas criadas.
+ */
 public class CreateBeverageFX extends Application {
 
     private static final double WINDOW_WIDTH = 700.0;
@@ -27,6 +32,11 @@ public class CreateBeverageFX extends Application {
     private ComboBox<String> comboBox;
     private Label statusLabel;
 
+    /**
+     * Inicia a interface gráfica da criação de bebidas.
+     *
+     * @param stage palco onde a interface será mostrada.
+     */
     @Override
     public void start(Stage stage) {
 
@@ -83,6 +93,10 @@ public class CreateBeverageFX extends Application {
     }
 
 
+    /**
+     * Cria a bebida selecionada e adiciona ao registo de bebidas.
+     * Atualiza o estado para informar o utilizador.
+     */
     private void createBeverage() {
         String selected = comboBox.getValue();
         if(selected == null){

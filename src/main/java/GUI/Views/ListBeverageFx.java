@@ -14,8 +14,19 @@ import javafx.stage.Stage;
 
 import java.util.List;
 
+/**
+ * Classe responsável por apresentar uma janela
+ * que lista todas as bebidas criadas.
+ * Cada bebida é apresentada pelo seu nome.
+ */
 public class ListBeverageFx {
 
+    /**
+     * Apresenta a interface gráfica com a lista de bebidas criadas.
+     * Caso não haja bebidas, informa o utilizador.
+     *
+     * @param stage palco onde a interface será mostrada.
+     */
     public void start(Stage stage) {
         VBox layout = new VBox(10);
         layout.setPadding(new Insets(10));

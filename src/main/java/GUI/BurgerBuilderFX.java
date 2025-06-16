@@ -18,6 +18,12 @@ import Classes.Burguer.VeggieBurger;
 
 import java.util.stream.Collectors;
 
+/**
+ * Interface gráfica para a construção de um hambúrguer personalizado.
+ * Permite ao utilizador adicionar, remover ou substituir ingredientes
+ * de um hambúrguer, visualizando em tempo real as alterações feitas.
+ * Oferece ainda a possibilidade de guardar o hambúrguer criado no registo.
+ */
 public class BurgerBuilderFX extends Application {
 
     private static final double WINDOW_WIDTH = 700.0;
@@ -28,10 +34,23 @@ public class BurgerBuilderFX extends Application {
     private Label infoLabel;
     private Label statusLabel;
 
+
+    /**
+     * Construtor que recebe o hambúrguer a ser personalizado.
+     *
+     * @param burger Hambúrguer inicial para construir/modificar.
+     */
     public BurgerBuilderFX(Burger burger) {
         this.burger = burger;
     }
 
+    /**
+     * Inicia a interface gráfica para edição do hambúrguer.
+     * Define toda a estrutura da janela, incluindo visualização,
+     * botões de ação e pop-ups para gerir ingredientes.
+     *
+     * @param primaryStage Palco principal da aplicação.
+     */
     @Override
     public void start(Stage primaryStage) {
         BorderPane root = new BorderPane();
@@ -99,6 +118,12 @@ public class BurgerBuilderFX extends Application {
 
     //--------------------------------Adicionar Ingrediente-------------------------------------------
 
+
+    /**
+     * Mostra um pop-up para adicionar um ingrediente ao hambúrguer.
+     * No caso de um VeggieBurger, filtra os ingredientes proibidos.
+     * Atualiza a visualização e as informações após a adição.
+     */
     private void addIngredientPopUp(){
         Stage popup = new Stage();
         popup.setTitle("Adicionar Ingrediente");
@@ -152,7 +177,11 @@ public class BurgerBuilderFX extends Application {
 
     //---------------------------Remover Ingrediente------------------------------
 
-
+    /**
+     * Mostra um pop-up para remover um ingrediente existente do hambúrguer,
+     * excluindo os ingredientes base obrigatórios como pão e carne.
+     * Atualiza a visualização e as informações após a remoção.
+     */
     private void removeIngredientPopUp(){
         Stage popup = new Stage();
         popup.setTitle("Remover Ingrediente");
@@ -201,7 +230,11 @@ public class BurgerBuilderFX extends Application {
 
     //---------------------------Subestituir Ingrediente------------------------------
 
-
+    /**
+     * Mostra um pop-up para substituir um ingrediente por outro.
+     * Considera restrições para VeggieBurger na seleção do novo ingrediente.
+     * Atualiza a visualização e as informações após a substituição.
+     */
     private void substituteBtnPopUp(){
         Stage popup = new Stage();
         popup.setTitle("Subestituir Ingrediente");
@@ -258,6 +291,11 @@ public class BurgerBuilderFX extends Application {
 
 
     //----------------------------------------------------------------------------
+
+    /**
+     * Atualiza a visualização central da janela com as camadas atuais do hambúrguer,
+     * mostrando os ingredientes em ordem da base para o topo.
+     */
     private void updateBurgerView() {
         centerBox.getChildren().clear();
         for (Ingredient ing : burger.getItems()) {
@@ -267,6 +305,10 @@ public class BurgerBuilderFX extends Application {
         }
     }
 
+    /**
+     * Atualiza a informação exibida na secção lateral, mostrando
+     * calorias totais, número de camadas e ingredientes distintos do hambúrguer.
+     */
     private void updateInfo() {
         infoLabel.setText(String.format(
                 "Calorias: %dkcal\nCamadas: %d\nIngredientes únicos: %d",

@@ -26,6 +26,12 @@ public class ConfigScreenFx {
 
     private final Stage stage;
 
+
+    /**
+     * Interface gráfica para configuração inicial do restaurante.
+     * Permite ao utilizador definir o número de linhas, colunas e capacidade das mesas,
+     * validando os valores e avançando para o ecrã principal após confirmação.
+     */
     public ConfigScreenFx(Stage stage) {
         this.stage = stage;
         root = new VBox(30);
@@ -68,6 +74,10 @@ public class ConfigScreenFx {
         root.getChildren().addAll(titulo, rowsField, colsField, capField, continuarBtn);
     }
 
+    /**
+     * Valida os valores inseridos nos campos de texto.
+     * Ativa o botão continuar apenas se os valores forem válidos.
+     */
     private void validar() {
         try {
             int lin = Integer.parseInt(rowsField.getText());
@@ -80,10 +90,17 @@ public class ConfigScreenFx {
         }
     }
 
+    /**
+     * Obtém o painel principal da interface para ser usado na cena.
+     * @return O VBox que contém todos os elementos da interface.
+     */
     public Parent getView() {
         return root;
     }
 
+    /**
+     * Exibe o ecrã principal da aplicação após a configuração inicial ser concluída.
+     */
     public void showWelcomePage() {
 
         MainScreenFx mainScreen = new MainScreenFx(manager, stage);

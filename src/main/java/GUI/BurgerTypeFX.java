@@ -13,11 +13,23 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+/**
+ * Interface gráfica para seleção do tipo de hambúrguer.
+ * Permite ao utilizador escolher o tipo de hambúrguer a criar e abre a interface
+ * de construção do hambúrguer selecionado.
+ */
 public class BurgerTypeFX {
 
     private static final double WINDOW_WIDTH = 700.0;
     private static final double WINDOW_HEIGHT = 600.0;
 
+
+    /**
+     * Abre uma janela modal para seleção do tipo de hambúrguer.
+     * Após seleção, inicia a construção do hambúrguer escolhido.
+     *
+     * @param primaryStage Janela principal da aplicação que será pai da janela modal.
+     */
     public static void showBurgerTypeWindow(Stage primaryStage) {
         Stage burgerTypeStage = new Stage();
         burgerTypeStage.initModality(Modality.APPLICATION_MODAL);

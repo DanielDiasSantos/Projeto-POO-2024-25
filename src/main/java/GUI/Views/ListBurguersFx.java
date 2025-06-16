@@ -11,8 +11,18 @@ import javafx.scene.control.Button;
 
 import java.util.List;
 
+/**
+ * Classe responsável por apresentar uma janela
+ * que lista todos os hambúrgueres guardados.
+ * Cada hambúrguer é mostrado com os seus ingredientes e calorias.
+ */
 public class ListBurguersFx {
 
+    /**
+     * Inicia a janela que mostra a lista de hambúrgueres.
+     *
+     * @param stage palco onde a interface será apresentada.
+     */
         public void start(Stage stage) {
             VBox layout = new VBox(10);
             layout.setPadding(new Insets(10));

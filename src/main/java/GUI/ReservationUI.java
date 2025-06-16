@@ -18,7 +18,11 @@ import java.io.*;
 import java.util.Comparator;
 import java.util.Optional;
 
-
+/**
+ * Interface gráfica para gestão de reservas.
+ * Permite criar, alterar, cancelar, importar e exportar reservas,
+ * além de visualizar o estado atual das mesas numa grelha.
+ */
 public class ReservationUI {
     private final RestManager manager;
     private final ObservableList<Reserve> reserveObservableList;
@@ -26,6 +30,12 @@ public class ReservationUI {
     private final TextArea inputArea;
     private GridPane boardGrid;
 
+
+
+    /**
+     * Construtor da interface de reservas.
+     * @param manager O gestor de reservas utilizado para operações.
+     */
     public ReservationUI(RestManager manager){
         this.manager = manager;
         this.reserveObservableList = FXCollections.observableArrayList();
@@ -34,6 +44,10 @@ public class ReservationUI {
 
     }
 
+    /**
+     * Mostra a interface principal da aplicação (Stage).
+     * @param stage O palco onde a interface será mostrada.
+     */
     public void show(Stage stage){
         BorderPane root = new BorderPane();
         // Topo: área de texto
@@ -95,6 +109,9 @@ public class ReservationUI {
         stage.show();
     }
 
+    /**
+     * Configura as colunas da tabela que lista as reservas.
+     */
     private void setScreen() {
 
         table.getColumns().clear(); // limpa colunas anteriores para evitar duplicação
@@ -121,6 +138,10 @@ public class ReservationUI {
         table.setItems(reserveObservableList);
     }
 
+    /**
+     * Cria novas reservas a partir do texto inserido na área de input.
+     * Cada linha deve conter nome e número de pessoas. exemplo: filipe 4
+     */
     private void createReservation() {
         String[] linhas = inputArea.getText().split("\\n");
         for (String linha : linhas) {
@@ -138,6 +159,10 @@ public class ReservationUI {
         }
     }
 
+    /**
+     * Importa reservas a partir de um ficheiro selecionado pelo utilizador.
+     * @param stage O palco usado para o diálogo de seleção do ficheiro.
+     */
     private void importFile(Stage stage) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Importar Reservas");
@@ -155,6 +180,10 @@ public class ReservationUI {
         }
     }
 
+    /**
+     * Exporta as reservas atuais para um ficheiro escolhido pelo utilizador.
+     * @param stage O palco usado para o diálogo de seleção do ficheiro.
+     */
     private void exportFile(Stage stage) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Exportar Reservas");
@@ -170,6 +199,9 @@ public class ReservationUI {
         }
     }
 
+    /**
+     * Cancela a reserva atualmente selecionada na tabela.
+     */
     private void cancelReservation() {
         Reserve sel = table.getSelectionModel().getSelectedItem();
         if (sel == null) return;
@@ -180,6 +212,10 @@ public class ReservationUI {
         }
     }
 
+    /**
+     * Altera o número de pessoas de uma reserva selecionada,
+     * solicitando o novo valor via diálogo.
+     */
     private void alterReservation(){
         Reserve sel = table.getSelectionModel().getSelectedItem();
         if(sel == null){
@@ -206,11 +242,18 @@ public class ReservationUI {
 
     }
 
+    /**
+     * Limpa todas as reservas existentes.
+     */
     private void clearAll() {
         reserveObservableList.clear();
         manager.cleanReservations();
     }
 
+    /**
+     * Ordena a lista de reservas segundo um critério selecionado.
+     * @param criterio Critério de ordenação ("Nome", "Código", etc).
+     */
     private void ordenar(String criterio) {
         Comparator<Reserve> comp;
         switch (criterio) {
@@ -224,12 +267,21 @@ public class ReservationUI {
         FXCollections.sort(reserveObservableList, comp);
     }
 
+    /**
+     * Mostra uma mensagem de erro numa caixa de diálogo.
+     * @param msg Mensagem de erro a apresentar.
+     */
     private void showError(String msg) {
         Alert a = new Alert(Alert.AlertType.ERROR);
         a.setContentText(msg);
         a.showAndWait();
     }
 
+
+    /**
+     * Cria uma grelha visual que representa o estado das mesas.
+     * @return GridPane com a visualização das mesas.
+     */
     private GridPane createBoardGrid() {
 
         GridPane grid = new GridPane();
@@ -269,6 +321,9 @@ public class ReservationUI {
 
     }
 
+    /**
+     * Atualiza a grelha da sala, refletindo alterações recentes.
+     */
     private void refreshSala() {
         GridPane novaGrid = createBoardGrid();
         if (boardGrid != null) {
