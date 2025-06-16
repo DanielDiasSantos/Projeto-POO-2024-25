@@ -2,10 +2,8 @@ package GUI;
 
 import AbstractClasses.Burger;
 import Classes.Burguer.BurgerRegistry;
-import Classes.Burguer.BurgerRegistry;
 import Enums.Ingredient;
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;

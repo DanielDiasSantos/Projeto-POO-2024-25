@@ -100,13 +100,10 @@ public class ReservationUI {
         table.getColumns().clear(); // limpa colunas anteriores para evitar duplicação
 
         TableColumn<Reserve, String> colCode = new TableColumn<>("Código");
-        //colCode.setCellValueFactory(data -> FXCollections.observableValue(data.getValue().getCode()));
 
         TableColumn<Reserve, String> colNome = new TableColumn<>("Nome Cliente");
-        //colNome.setCellValueFactory(data -> FXCollections.observableValue(data.getValue().getClientName()));
 
         TableColumn<Reserve, Integer> colPessoas = new TableColumn<>("Pessoas");
-        //colPessoas.setCellValueFactory(data -> FXCollections.observableValue(data.getValue().getNumPersons()));
 
         colCode.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getCode()));
         colNome.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getClientName()));

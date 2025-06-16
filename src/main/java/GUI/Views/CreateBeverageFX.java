@@ -1,11 +1,9 @@
 package GUI.Views;
 
-import AbstractClasses.Burger;
 import Classes.Beverage.BeverageRegistry;
 import Classes.Beverage.Juice;
 import Classes.Beverage.Soda;
 import Classes.Beverage.Water;
-import Classes.Burguer.BurgerRegistry;
 import Enums.Flavor;
 import Interfaces.Beverage;
 import javafx.application.Application;

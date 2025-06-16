@@ -2,7 +2,6 @@ package GUI.Views;
 
 import AbstractClasses.Burger;
 import Classes.Burguer.BurgerRegistry;
-import GUI.BurgerTypeFX;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;

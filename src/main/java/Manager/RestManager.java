@@ -65,9 +65,6 @@ public class RestManager {
        return board.cancelReservation(code);
     }
 
-    public void printBoard(PrintWriter out) {
-        board.printBoard(out);
-    }
     public void printBoard() {
         board.printBoard();
     }
@@ -76,9 +73,6 @@ public class RestManager {
         board.listReservations();
     }
 
-    public void listReservations(PrintWriter out){
-        board.listReservations();
-    }
 
     public void cleanReservations() {
         board.cleanReservations();
@@ -102,6 +96,5 @@ public class RestManager {
     public int getBeverageRearIndex() {
         return beverages.getRearIndex();
     }
-
 
 }
