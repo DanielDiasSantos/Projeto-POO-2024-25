@@ -54,7 +54,7 @@ public class ReservationUI {
         inputArea.setPromptText("Nome Cliente NúmeroPessoas\nExemplo:\nJoão 4\nMaria 6");
         inputArea.setPrefRowCount(4);
         root.setTop(inputArea);
-
+        stage.setMaximized(true);
         // Centro: tabela
         setScreen();
 
@@ -89,6 +89,11 @@ public class ReservationUI {
         Button limpar = new Button("Limpar Tudo");
         limpar.setOnAction(e -> {clearAll(); refreshSala();});
 
+        Button backBtn = new Button("Voltar");
+        backBtn.setOnAction(e -> {
+            stage.close();
+        });
+
 
         ChoiceBox<String> ordenacao = new ChoiceBox<>(FXCollections.observableArrayList(
                 "Nome",
@@ -99,7 +104,7 @@ public class ReservationUI {
         ordenacao.setValue("Nome");
         ordenacao.setOnAction(e -> ordenar(ordenacao.getValue()));
 
-        botoes.getChildren().addAll(criar, alterar, importar, exportar, cancelar, limpar, new Label("Ordenar por:"), ordenacao);
+        botoes.getChildren().addAll(criar, alterar, importar, exportar, cancelar, limpar, new Label("Ordenar por:"), ordenacao,backBtn);
         root.setRight(botoes);
 
         // Cena

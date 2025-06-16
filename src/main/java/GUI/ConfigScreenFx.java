@@ -39,6 +39,7 @@ public class ConfigScreenFx {
         root.setPadding(new Insets(20));
         root.setAlignment(Pos.CENTER);
 
+
         Label titulo = new Label("Configuração Inicial");
         rowsField = new TextField();
         rowsField.setPromptText("Linhas (10-25)");
@@ -112,6 +113,8 @@ public class ConfigScreenFx {
 
         stage.setScene(scene);
         stage.setTitle("Digital Burger - Restaurante");
+
+        stage.setMaximized(true);
         stage.show();
     }
 
