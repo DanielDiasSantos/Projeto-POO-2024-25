@@ -57,6 +57,10 @@ public class RestManager {
         return board.makeReservation(clientName,numPeople);
     }
 
+    public Reserve makeReservation(int numPeople) {
+        return board.makeReservation(numPeople);
+    }
+
     public boolean cancelReservation(String code) {
        return board.cancelReservation(code);
     }
@@ -87,4 +91,17 @@ public class RestManager {
     public Board getBoard() {
         return board;
     }
+    public AbsBeverage[] getBeveragesSnapshot() {
+        return beverages.getSnapshot();
+    }
+
+    public int getBeverageFrontIndex() {
+        return beverages.getFrontIndex();
+    }
+
+    public int getBeverageRearIndex() {
+        return beverages.getRearIndex();
+    }
+
+
 }

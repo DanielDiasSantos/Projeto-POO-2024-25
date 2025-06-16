@@ -91,4 +91,16 @@ public class CircularQueue  {
         }
     }
 
+    public AbsBeverage[] getSnapshot(){
+        return circularQueue.clone();
+    }
+
+    public int getFrontIndex(){
+        return initialPos;
+    }
+
+    public int getRearIndex(){
+        return endPos == 0 && !isEmpty() ? circularQueue.length - 1 : (endPos - 1 + circularQueue.length) % circularQueue.length;
+    }
+
 }

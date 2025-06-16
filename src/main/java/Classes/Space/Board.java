@@ -141,6 +141,24 @@ public class Board {
         throw new ReservationException("Sem espaço disponivel.");
     }
 
+    public Reserve makeReservation(int numPersons){
+        int length = (numPersons + 1) / 2; //duas pessoas por mesa
+
+        for(int row = 0; row < rows; row++){
+            for(int colStart = 0; colStart <= cols - length; colStart++){
+                if(isAreaFree(row, colStart, length)) {
+                    String code = generateCode();
+                    List<Position> reservedTables = reserveArea(row, colStart, length, code);
+                    blockSurroundingArea(row, colStart, length);
+                    Reserve reserve = new Reserve(code, numPersons, java.time.LocalDateTime.now(), reservedTables);
+                    reservations.add(reserve);
+                    return reserve;
+                }
+            }
+        }
+        throw new ReservationException("Sem espaço disponivel.");
+    }
+
     /**
      * gera um codigo de reserva único
      * @return codigo

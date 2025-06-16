@@ -29,6 +29,12 @@ public class Reserve {
         this.reservedTables = reservedTables;
         this.clientName = clientName;
     }
+    public Reserve(String code, int numPersons, LocalDateTime dateTime, List<Position> reservedTables) {
+        this.code = code;
+        this.numPersons = numPersons;
+        this.dateTime = dateTime;
+        this.reservedTables = reservedTables;
+    }
 
     /**
      * retorna o codigo de reserva
