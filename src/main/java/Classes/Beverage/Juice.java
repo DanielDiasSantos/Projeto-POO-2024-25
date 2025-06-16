@@ -57,7 +57,7 @@ public class Juice extends AbsBeverage {
      */
     @Override
     public String getName() {
-        return "Sumo";
+        return "Sumo de " + getFlavor();
     }
 
     /**

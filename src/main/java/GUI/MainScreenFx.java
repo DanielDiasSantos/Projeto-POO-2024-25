@@ -35,8 +35,8 @@ public class MainScreenFx {
 
         criarMenuLateral();
         criarCentro();
-        criarSalaGrid();
-        criarFilaCircular();
+//        criarSalaGrid();
+//        criarFilaCircular();
     }
 
     private void criarMenuLateral() {
