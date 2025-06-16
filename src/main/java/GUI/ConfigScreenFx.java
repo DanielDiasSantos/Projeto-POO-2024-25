@@ -44,18 +44,19 @@ public class ConfigScreenFx {
 
 
         continuarBtn = new Button("Continuar");
-        continuarBtn.setDisable(true);
+        continuarBtn.setDisable(false);
 
         // Verificações
         rowsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
         colsField.textProperty().addListener((obs, oldVal, newVal) -> validar());
         capField.textProperty().addListener((obs, oldVal, newVal) -> validar());
+        validar();
 
         continuarBtn.setOnAction(e -> {
             try {
-                int lin = Integer.parseInt(rowsField.getText());
-                int col = Integer.parseInt(colsField.getText());
-                int cap = Integer.parseInt(capField.getText());
+                int lin = rowsField.getText().isEmpty() ? 10 : Integer.parseInt(rowsField.getText());
+                int col = colsField.getText().isEmpty() ? 15 : Integer.parseInt(colsField.getText());
+                int cap = capField.getText().isEmpty() ? 8 : Integer.parseInt(capField.getText());
 
                 manager = new RestManager(lin, col, cap);
                 showWelcomePage();
@@ -70,15 +71,17 @@ public class ConfigScreenFx {
 
     private void validar() {
         try {
-            int lin = Integer.parseInt(rowsField.getText());
-            int col = Integer.parseInt(colsField.getText());
-            int cap = Integer.parseInt(capField.getText());
+            int lin = rowsField.getText().isEmpty() ? 10 : Integer.parseInt(rowsField.getText());
+            int col = colsField.getText().isEmpty() ? 15 : Integer.parseInt(colsField.getText());
+            int cap = capField.getText().isEmpty() ? 8 : Integer.parseInt(capField.getText());
             boolean valid = lin >= 10 && lin <= 25 && col >= 5 && col <= 20 && cap >= 8 && cap % 2 == 0;
             continuarBtn.setDisable(!valid);
+            
         } catch (NumberFormatException e) {
             continuarBtn.setDisable(true);
         }
     }
+
 
     public Parent getView() {
         return root;
