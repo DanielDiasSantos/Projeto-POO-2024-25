@@ -36,12 +36,18 @@ public class ListBeverageFx {
 
         List<Beverage> beverages = BeverageRegistry.getCreatedBeverages();
 
+        int i = 0;
         if (beverages.isEmpty()) {
             layout.getChildren().add(new Label("Nenhuma bebida criada ainda."));
         } else {
+            Label beverageInit = new Label("INICIO");
+            layout.getChildren().add(beverageInit);
             for (Beverage b : beverages) {
-                layout.getChildren().add(new Label("- " + b.getName()));
+                layout.getChildren().add(new Label(i + " - " + b.getName()));
+                i++;
             }
+            Label beverageFinal = new Label("FIM");
+            layout.getChildren().addAll(beverageFinal);
         }
 
         Button backBtn = new Button("Voltar");
